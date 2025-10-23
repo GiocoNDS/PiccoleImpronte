@@ -1,0 +1,123 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="PiccoleImpronte.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="Utenti" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Silvia;Eleonora;Steven;Guendalina</Value>
+    </Setting>
+    <Setting Name="ParcoGiochi_IngressoSingolo_Settimanale" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">8</Value>
+    </Setting>
+    <Setting Name="ParcoGiochi_IngressoSingolo_Festivo" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">10</Value>
+    </Setting>
+    <Setting Name="Compleanno_SalaOro_Settimanale" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">140</Value>
+    </Setting>
+    <Setting Name="Compleanno_SalaOro_Festivo" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">180</Value>
+    </Setting>
+    <Setting Name="Compleanno_SalaArgento_Settimanale" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">130</Value>
+    </Setting>
+    <Setting Name="Compleanno_SalaArgento_Festivo" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">170</Value>
+    </Setting>
+    <Setting Name="Caparra_SalaOro_Settimanale" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">40</Value>
+    </Setting>
+    <Setting Name="Caparra_SalaOro_Festivo" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">50</Value>
+    </Setting>
+    <Setting Name="Caparra_SalaArgento_Settimanale" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">45</Value>
+    </Setting>
+    <Setting Name="Caparra_SalaArgento_Festivo" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">55</Value>
+    </Setting>
+    <Setting Name="Compleanno_DueSale_Settimanale" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">220</Value>
+    </Setting>
+    <Setting Name="Compleanno_PuliziaSala" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">30</Value>
+    </Setting>
+    <Setting Name="Compleanno_Esclusiva" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">350</Value>
+    </Setting>
+    <Setting Name="Caparra_Esclusiva" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">120</Value>
+    </Setting>
+    <Setting Name="Compleanno_DueSale_Festivo" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">300</Value>
+    </Setting>
+    <Setting Name="Caparra_DueSale_Settimanale" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">75</Value>
+    </Setting>
+    <Setting Name="Caparra_DueSale_Festivo" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">100</Value>
+    </Setting>
+    <Setting Name="Compleanno_OarioMattina_Festivo" Type="System.String" Scope="User">
+      <Value Profile="(Default)">9:30</Value>
+    </Setting>
+    <Setting Name="Compleanno_OrarioPomeriggio_Settimanale" Type="System.String" Scope="User">
+      <Value Profile="(Default)">16:30</Value>
+    </Setting>
+    <Setting Name="Compleanno_OrarioPomeriggio_Festivo" Type="System.String" Scope="User">
+      <Value Profile="(Default)">15:30</Value>
+    </Setting>
+    <Setting Name="FormBackColorDefault" Type="System.String" Scope="User">
+      <Value Profile="(Default)">White</Value>
+    </Setting>
+    <Setting Name="FormBackColorUser" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Silvia-White;Eleonora-White;Steven-BlueViolet;Guendalina-White</Value>
+    </Setting>
+    <Setting Name="Penale_SporcoPerTerra" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">100</Value>
+    </Setting>
+    <Setting Name="Penale_Scotch" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">100</Value>
+    </Setting>
+    <Setting Name="Penale_CiboNelPlayground" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">100</Value>
+    </Setting>
+    <Setting Name="TempoExtra_SalaArgento_Settimanale" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">100</Value>
+    </Setting>
+    <Setting Name="TempoExtra_SalaArgento_Festivo" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">100</Value>
+    </Setting>
+    <Setting Name="TempoExtra_SalaOro_Settimanele" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">72</Value>
+    </Setting>
+    <Setting Name="TempoExtra_SalaOro_Festivo" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">100</Value>
+    </Setting>
+    <Setting Name="TempoExtra_DueSale_Settimanele" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">72</Value>
+    </Setting>
+    <Setting Name="TempoExtra_DueSale_Festivo" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">100</Value>
+    </Setting>
+    <Setting Name="TempoExtra_Esclusiva" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">116</Value>
+    </Setting>
+    <Setting Name="Uscite" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Affitto;Stipendi;Luce;IVA;Telefono-Internet;F24 dipendenti;F24 imps;F24 aggenzia entrate;Assicurazioni;Corsi e Aggiornamenti;Ascom;Commercialista;Per pulizie;Materiale laboratori;Spese conto;Spese pos</Value>
+    </Setting>
+    <Setting Name="Entrate" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Generica;Feste a Tema</Value>
+    </Setting>
+    <Setting Name="ParcoGiochi_Pacchetti" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">9</Value>
+    </Setting>
+    <Setting Name="Compleanno_Oario_Bambini" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">25</Value>
+    </Setting>
+    <Setting Name="Compleanno_SalaArgento_Bambini" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">20</Value>
+    </Setting>
+    <Setting Name="Compleanno_Bambini" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">45</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
