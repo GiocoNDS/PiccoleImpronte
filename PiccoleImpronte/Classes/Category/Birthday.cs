@@ -56,6 +56,7 @@ namespace PiccoleImpronte.Classes
         public Birthday(bool holidayDay, bool isMorning, bool goldRoom, bool silverRoom, bool twoRooms, bool exclusive) : base()
         {
             CreationFolders();
+            _fileBirthday = Path.Combine(_dirBirthday, $"{_fileAccountingTitle}_birthday.txt");
             _holidayDay = holidayDay;
             HourToStart = GetHourToStart(holidayDay, isMorning);
             TypeOfPrenotation = GetTypeOfPrenotation(goldRoom, silverRoom, twoRooms, exclusive);

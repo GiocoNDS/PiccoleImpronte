@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace PiccoleImpronte.Classes
@@ -66,15 +65,17 @@ namespace PiccoleImpronte.Classes
         /// Creazione dei messaggi
         /// </summary>
         /// <param name="msg">messaggio</param>
-        /// <param name="isError">è un errore?</param>
+        /// <param name="msbB">è un errore?</param>
+        /// <param name="msbI">è un errore?</param>
         /// <returns></returns>
-        public static DialogResult GetMessage(string msg, bool isError = false)
+        public static DialogResult GetMessage(string msg, MessageBoxButtons msbB, MessageBoxIcon msbI)
         {
-            if (isError)
+            var str = msg;
+            if (msbI == MessageBoxIcon.Error)
             {
-                return MessageBox.Show(string.Format(msg_ErrorText, msg), msgTitle_Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                str = string.Format(msg_ErrorText, msg);
             }
-            return MessageBox.Show(msg, msgTitle_Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return MessageBox.Show(str, msgTitle_Information, msbB, msbI);
         }
 
         #region Get Colors
@@ -204,7 +205,7 @@ namespace PiccoleImpronte.Classes
                 isMorning = true;
 
             if (holidayDay)
-                isMorning = GetMessage(msgIsMorning) == DialogResult.Yes;
+                isMorning = GetMessage(msgIsMorning, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
         }
 
         #region Is Holiday?

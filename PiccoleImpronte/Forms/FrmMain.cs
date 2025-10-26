@@ -41,7 +41,7 @@ namespace PiccoleImpronte
             try { this.BackColor = Utility.GetColorToForms(_user); }
             catch { this.BackColor = Utility.GetColorToDefault(); }
             btnSettings.Enabled = btnOpenFolderFile.Enabled = btnOpenFolderFile.Enabled =
-            btnAccountingDark.Visible =  Utility.GetIsStaticUser(_user);
+            btnAccountingDark.Visible = Utility.GetIsStaticUser(_user);
             pnlToday.Dock = DockStyle.Fill;
             pnlToday.Controls.Add(_ucEvent);
             lblUser.Text = string.Format(Utility.lblText_lblUser, _user);
@@ -102,9 +102,9 @@ namespace PiccoleImpronte
                     };
                     numBirthdayImport.Value = _birthday.GetCalculationDeposit();
                 }
-                else Utility.GetMessage(Utility.msgEmptyUserData, true);
+                else Utility.GetMessage(Utility.msgEmptyUserData, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            else Utility.GetMessage(Utility.msgCategoryNotSelected, true);
+            else Utility.GetMessage(Utility.msgCategoryNotSelected, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         private void btnPayBirthday_Click(object sender, EventArgs e) { ValidateAndSaveBirthday(false); }
@@ -123,16 +123,16 @@ namespace PiccoleImpronte
                     else
                         saveOk &= _birthday.SaveNormalPayment();
                 }
-                else Utility.GetMessage(Utility.msgAmountIs0, true);
+                else Utility.GetMessage(Utility.msgAmountIs0, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            else Utility.GetMessage(Utility.msgHaventCalculatedAmount, true);
+            else Utility.GetMessage(Utility.msgHaventCalculatedAmount, MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             if (saveOk)
             {
                 MessageBox.Show(string.Format(Utility.msgInsertOk, Utility.Birthday), Utility.msgTitle_Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 CleaningTabBirthday();
             }
-            else Utility.GetMessage(Utility.FileIsOpened, true);
+            else Utility.GetMessage(Utility.FileIsOpened, MessageBoxButtons.OK, MessageBoxIcon.Error);
             return saveOk;
         }
         /// <summary>
@@ -171,12 +171,12 @@ namespace PiccoleImpronte
                 {
                     CleaningPayground();
                 }
-                else Utility.GetMessage("", true);
+                else Utility.GetMessage("", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         private void btnPayParkDark_Click(object sender, EventArgs e)
         {
-            if (Utility.GetMessage(string.Format(Utility.msgWhereAreSure, numAmount.Value)) == DialogResult.Yes)
+            if (Utility.GetMessage(string.Format(Utility.msgWhereAreSure, numAmount.Value), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 if (ValidateAndSavePlaygroundFee())
                 {
@@ -184,7 +184,7 @@ namespace PiccoleImpronte
                     {
                         CleaningPayground();
                     }
-                    else Utility.GetMessage("", true);
+                    else Utility.GetMessage("", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -201,9 +201,9 @@ namespace PiccoleImpronte
                     _entrancesToPlayground.SetNewLineForFile(numAmount.Value);
                     return true;
                 }
-                else Utility.GetMessage(Utility.msgCategoryNotSelected, true);
+                else Utility.GetMessage(Utility.msgCategoryNotSelected, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            else Utility.GetMessage(Utility.msgAmountIs0, true);
+            else Utility.GetMessage(Utility.msgAmountIs0, MessageBoxButtons.OK, MessageBoxIcon.Error);
             return false;
         }
         /// <summary>
@@ -241,9 +241,9 @@ namespace PiccoleImpronte
                     _classBase.SaveNormalPayment();
                     MessageBox.Show(string.Format(Utility.msgInsertOk, msg), Utility.msgTitle_Information, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 }
-                else Utility.GetMessage(Utility.msgCategoryNotSelected, true);
+                else Utility.GetMessage(Utility.msgCategoryNotSelected, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            else Utility.GetMessage(Utility.msgAmountIs0, true);
+            else Utility.GetMessage(Utility.msgAmountIs0, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         #endregion
 

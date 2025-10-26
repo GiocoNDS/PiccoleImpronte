@@ -40,7 +40,7 @@ namespace PiccoleImpronte
         {
             if (Utility.GetIsStaticUser(cmbUser.Text))
             {
-                Utility.GetMessage(string.Format(Utility.msgStaticUser, cmbUser.Text), true);
+                Utility.GetMessage(string.Format(Utility.msgStaticUser, cmbUser.Text), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {

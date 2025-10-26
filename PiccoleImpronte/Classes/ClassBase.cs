@@ -14,7 +14,12 @@ namespace PiccoleImpronte.Classes
         public string newLineForFile;
 
         #region Load
-        public ClassBase() { }
+        public ClassBase()
+        {
+            _appStartupPath = Application.StartupPath;
+            CreationFolders();
+            CreationFils();
+        }
 
         public ClassBase(string user)
         {

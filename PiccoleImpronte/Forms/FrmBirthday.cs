@@ -29,7 +29,7 @@ namespace PiccoleImpronte.Forms
             numAmount.Value = amount = _birthday.GetCalculationPayment() - _birthday.Deposit;
             grpPayBirthday.Visible = amount > 0 && !_birthday.IsPaid;
             frmOpened = true;
-            this.Enabled = _birthday.Date != DateTime.Now.Date;
+            //this.Enabled = _birthday.Date != DateTime.Now.Date;
         }
         #endregion
 
@@ -62,11 +62,11 @@ namespace PiccoleImpronte.Forms
                 _birthday.SetNewLineForFile(numAmount.Value, false);
                 if (_birthday.SaveNormalPayment() && _birthday.RefreshPaymewnt())
                 {
-                    Utility.GetMessage(string.Format(Utility.msgInsertOk, Utility.Birthday));
+                    Utility.GetMessage(string.Format(Utility.msgInsertOk, Utility.Birthday),MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                     _birthday.IsPaid = true;
                     grpPayBirthday.Visible = false;
                 }
-                else Utility.GetMessage(string.Format(Utility.msg_ErrorText, Utility.msgInsertNotOk), true);
+                else Utility.GetMessage(string.Format(Utility.msg_ErrorText, Utility.msgInsertNotOk), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -77,11 +77,11 @@ namespace PiccoleImpronte.Forms
                 _birthday.SetNewLineForFile(numAmount.Value, false);
                 if (_birthday.SaveDarkPayment() && _birthday.RefreshPaymewnt())
                 {
-                    Utility.GetMessage(string.Format(Utility.msgInsertOk, Utility.Birthday));
+                    Utility.GetMessage(string.Format(Utility.msgInsertOk, Utility.Birthday), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                     _birthday.IsPaid = true;
                     grpPayBirthday.Visible = false;
                 }
-                else Utility.GetMessage(string.Format(Utility.msg_ErrorText, Utility.msgInsertNotOk), true);
+                else Utility.GetMessage(string.Format(Utility.msg_ErrorText, Utility.msgInsertNotOk), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

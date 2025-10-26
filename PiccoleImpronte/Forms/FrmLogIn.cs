@@ -47,7 +47,7 @@ namespace PiccoleImpronte
         private void Login()
         {
             if (cmbUser.Text == "" || !cmbUser.Items.Contains(cmbUser.Text))
-                Utility.GetMessage(string.Format(Utility.msgUserWrong, cmbUser.Text), true);
+                Utility.GetMessage(string.Format(Utility.msgUserWrong, cmbUser.Text), MessageBoxButtons.OK, MessageBoxIcon.Error);
             else
             {
                 FrmMain frm = new FrmMain(cmbUser.Text, this);
