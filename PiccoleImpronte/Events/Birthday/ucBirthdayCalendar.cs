@@ -1,38 +1,39 @@
-﻿using PiccoleImpronte.Classes;
-using PiccoleImpronte.Forms;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace PiccoleImpronte.UserControls
+namespace PiccoleImpronte.Events.Birthday
 {
-    public partial class ucEvent : UserControl
+    public partial class ucBirthdayCalendar : UserControl
     {
-        private string _user;
-        private List<Birthday> _golds;
-        private List<Birthday> _silvers;
-        private List<Birthday> _multys;
+        private Utility _ut;
+        private List<BirthdayManager> _golds;
+        private List<BirthdayManager> _silvers;
+        private List<BirthdayManager> _multys;
         private FrmBirthday frmGoldAM, frmSilverAM, frmMultyAM, frmGoldPM, frmSilverPM, frmMultyPM;
         private Color _selecetedEvent;
 
-        public ucEvent(string user)
+        #region Constructor
+        public ucBirthdayCalendar(Utility ut)
         {
             InitializeComponent();
-            _user = user;
-            _selecetedEvent = Utility.GetColorToDefault();
+            _ut = ut;
+            _selecetedEvent = _ut.GetColorToDefault();
             tmrRefresh.Start();
         }
+        #endregion
 
+        #region Private
         #region Slection Date and show the Birthday
         private void ucEvent_Load(object sender, EventArgs e) { LoadEventData(); }
         private void dateTimePicker1_ValueChanged(object sender, EventArgs e) { LoadEventData(); }
 
         private void LoadEventData()
         {
-            var auxBirthday = new Birthday(_user);
-            var birthdays = auxBirthday.ReadDataForDate(detBirthday.Value, _user);
+            var auxBirthday = new BirthdayManager(_ut);
+            var birthdays = auxBirthday.ReadDataForDate(detBirthday.Value, _ut.user);
             Cleaning();
             if (birthdays.Any())
             {
@@ -44,9 +45,9 @@ namespace PiccoleImpronte.UserControls
                             {
                                 _golds.Add(birthday);
                                 if (birthday.HourToStart == TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo))
-                                    btnChangeData(btnEventGoldAM, birthday, Utility.GetColorToRoom(birthday.TypeOfPrenotation));
+                                    ChangeDataButtonText(btnEventGoldAM, birthday, _ut.GetColorToRoom(birthday.TypeOfPrenotation));
                                 else
-                                    btnChangeData(btnEventGoldPM, birthday, Utility.GetColorToRoom(birthday.TypeOfPrenotation));
+                                    ChangeDataButtonText(btnEventGoldPM, birthday, _ut.GetColorToRoom(birthday.TypeOfPrenotation));
                             }
                             break;
 
@@ -54,9 +55,9 @@ namespace PiccoleImpronte.UserControls
                             {
                                 _silvers.Add(birthday);
                                 if (birthday.HourToStart == TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo))
-                                    btnChangeData(btnEventSilverAM, birthday, Utility.GetColorToRoom(birthday.TypeOfPrenotation));
+                                    ChangeDataButtonText(btnEventSilverAM, birthday, _ut.GetColorToRoom(birthday.TypeOfPrenotation));
                                 else
-                                    btnChangeData(btnEventSilverPM, birthday, Utility.GetColorToRoom(birthday.TypeOfPrenotation));
+                                    ChangeDataButtonText(btnEventSilverPM, birthday, _ut.GetColorToRoom(birthday.TypeOfPrenotation));
                             }
                             break;
 
@@ -65,16 +66,16 @@ namespace PiccoleImpronte.UserControls
                             {
                                 _multys.Add(birthday);
                                 if (birthday.HourToStart == TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo))
-                                    btnChangeData(btnEventMultyAM, birthday, Utility.GetColorToRoom(birthday.TypeOfPrenotation));
+                                    ChangeDataButtonText(btnEventMultyAM, birthday, _ut.GetColorToRoom(birthday.TypeOfPrenotation));
                                 else
-                                    btnChangeData(btnEventMultyPM, birthday, Utility.GetColorToRoom(birthday.TypeOfPrenotation));
+                                    ChangeDataButtonText(btnEventMultyPM, birthday, _ut.GetColorToRoom(birthday.TypeOfPrenotation));
                             }
                             break;
                     }
                 }
             }
         }
-        private void btnChangeData(Button btn, Birthday brt, Color c)
+        private void ChangeDataButtonText(Button btn, BirthdayManager brt, Color c)
         {
             btn.Visible = true;
             btn.Text = $"{brt.FirstName} {brt.PhoneNumber}";
@@ -91,9 +92,9 @@ namespace PiccoleImpronte.UserControls
             if (frmSilverPM != null) { frmSilverPM.Close(); }
             if (frmMultyPM != null) { frmMultyPM.Close(); }
 
-            _golds = new List<Birthday>();
-            _silvers = new List<Birthday>();
-            _multys = new List<Birthday>();
+            _golds = new List<BirthdayManager>();
+            _silvers = new List<BirthdayManager>();
+            _multys = new List<BirthdayManager>();
 
             btnEventGoldAM.Text = btnEventGoldPM.Text =
             btnEventSilverAM.Text = btnEventSilverPM.Text =
@@ -109,10 +110,10 @@ namespace PiccoleImpronte.UserControls
         {
             if (_golds.Any())
             {
-                var gold = _golds.FirstOrDefault(x => x.HourToStart == TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo));
+                var gold = _golds.Where(x => x.HourToStart == TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo)).ToList();
                 if (gold != null && (frmGoldAM is null || !frmGoldAM.frmOpened))
                 {
-                    frmGoldAM = new FrmBirthday(gold);
+                    frmGoldAM = new FrmBirthday(_ut, gold);
                     frmGoldAM.Show();
                     btnEventGoldAM.BackColor = _selecetedEvent;
                 }
@@ -122,10 +123,10 @@ namespace PiccoleImpronte.UserControls
         {
             if (_golds.Any())
             {
-                var gold = _golds.FirstOrDefault(x => x.HourToStart != TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo));
+                var gold = _golds.Where(x => x.HourToStart != TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo)).ToList();
                 if (gold != null && (frmGoldPM is null || !frmGoldPM.frmOpened))
                 {
-                    frmGoldPM = new FrmBirthday(gold);
+                    frmGoldPM = new FrmBirthday(_ut, gold);
                     frmGoldPM.Show();
                     btnEventGoldPM.BackColor = _selecetedEvent;
                 }
@@ -136,10 +137,10 @@ namespace PiccoleImpronte.UserControls
         {
             if (_silvers.Any())
             {
-                var silver = _silvers.FirstOrDefault(x => x.HourToStart == TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo));
+                var silver = _silvers.Where(x => x.HourToStart == TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo)).ToList();
                 if (silver != null && (frmSilverAM is null && !frmSilverAM.frmOpened))
                 {
-                    frmSilverAM = new FrmBirthday(silver);
+                    frmSilverAM = new FrmBirthday(_ut, silver);
                     frmSilverAM.Show();
                     btnEventSilverAM.BackColor = _selecetedEvent;
                 }
@@ -149,10 +150,10 @@ namespace PiccoleImpronte.UserControls
         {
             if (_silvers.Any())
             {
-                var silver = _silvers.FirstOrDefault(x => x.HourToStart != TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo));
+                var silver = _silvers.Where(x => x.HourToStart != TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo)).ToList();
                 if (silver != null && (frmSilverPM is null || !frmSilverPM.frmOpened))
                 {
-                    frmSilverPM = new FrmBirthday(silver);
+                    frmSilverPM = new FrmBirthday(_ut, silver);
                     frmSilverPM.Show();
                     btnEventSilverPM.BackColor = _selecetedEvent;
                 }
@@ -163,10 +164,10 @@ namespace PiccoleImpronte.UserControls
         {
             if (_multys.Any())
             {
-                var _multy = _multys.FirstOrDefault(x => x.HourToStart == TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo));
+                var _multy = _multys.Where(x => x.HourToStart == TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo)).ToList();
                 if (_multy != null && (frmMultyAM is null || !frmMultyAM.frmOpened))
                 {
-                    frmMultyAM = new FrmBirthday(_multy);
+                    frmMultyAM = new FrmBirthday(_ut, _multy);
                     frmMultyAM.Show();
                     btnEventMultyAM.BackColor = _selecetedEvent;
                 }
@@ -176,10 +177,10 @@ namespace PiccoleImpronte.UserControls
         {
             if (_multys.Any())
             {
-                var _multy = _multys.FirstOrDefault(x => x.HourToStart != TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo));
+                var _multy = _multys.Where(x => x.HourToStart != TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo)).ToList();
                 if (_multy != null && (frmMultyPM is null || !frmMultyPM.frmOpened))
                 {
-                    frmMultyPM = new FrmBirthday(_multy);
+                    frmMultyPM = new FrmBirthday(_ut, _multy);
                     frmMultyPM.Show();
                     btnEventMultyPM.BackColor = _selecetedEvent;
                 }
@@ -190,35 +191,30 @@ namespace PiccoleImpronte.UserControls
         #region Number of Children
         private void tmrRefresh_Tick(object sender, EventArgs e)
         {
-            var isAfterNoon = Utility.GetIsAfterNoon();
+            var isAfterNoon = _ut.GetIsAfterNoon();
             var num = GetNumberOfCildren(_golds, isAfterNoon);
             num += GetNumberOfCildren(_silvers, isAfterNoon);
             num += GetNumberOfCildren(_multys, isAfterNoon);
-            lblAssignedEntrances.Text = string.Format(Utility.ucEventNumOfChildren, (Properties.Settings.Default.Compleanno_Bambini - num));
+            lblAssignedEntrances.Text = string.Format(Translate.ucEventNumOfChildren, (Properties.Settings.Default.Compleanno_Bambini - num));
 
             if (frmGoldAM is null || !frmGoldAM.frmOpened)
-                btnEventGoldAM.BackColor = Utility.GetColorToRoom(TypeOfPrenotation.GoldRoom);
+                btnEventGoldAM.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.GoldRoom);
             if (frmGoldPM is null || !frmGoldPM.frmOpened)
-                btnEventGoldPM.BackColor = Utility.GetColorToRoom(TypeOfPrenotation.GoldRoom);
+                btnEventGoldPM.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.GoldRoom);
 
             if (frmSilverAM is null || !frmSilverAM.frmOpened)
-                btnEventSilverAM.BackColor = Utility.GetColorToRoom(TypeOfPrenotation.SilverRoom);
+                btnEventSilverAM.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.SilverRoom);
             if (frmSilverPM is null || !frmSilverPM.frmOpened)
-                btnEventSilverPM.BackColor = Utility.GetColorToRoom(TypeOfPrenotation.SilverRoom);
+                btnEventSilverPM.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.SilverRoom);
 
             if (frmMultyAM is null || !frmMultyAM.frmOpened)
-                btnEventMultyAM.BackColor = Utility.GetColorToRoom(TypeOfPrenotation.TwoRoom);
+                btnEventMultyAM.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.TwoRoom);
             if (frmMultyPM is null || !frmMultyPM.frmOpened)
-                btnEventMultyAM.BackColor = Utility.GetColorToRoom(TypeOfPrenotation.TwoRoom);
+                btnEventMultyAM.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.TwoRoom);
         }
 
-        /// <summary>
-        /// Calcola il numero di bambini per il compleanno
-        /// </summary>
-        /// <param name="brd"></param>
-        /// <param name="isAfterNoon"></param>
-        /// <returns></returns>
-        private int GetNumberOfCildren(List<Birthday> brd, bool isAfterNoon)
+        // Calcola il numero di bambini per il compleanno
+        private int GetNumberOfCildren(List<BirthdayManager> brd, bool isAfterNoon)
         {
             if (brd.Any())
             {
@@ -233,6 +229,10 @@ namespace PiccoleImpronte.UserControls
             }
             return 0;
         }
+        #endregion
+        #endregion
+
+        #region Public
         #endregion
     }
 }

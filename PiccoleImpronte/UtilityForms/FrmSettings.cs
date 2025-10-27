@@ -1,33 +1,36 @@
-﻿using PiccoleImpronte.Classes;
-using System;
+﻿using System;
 using System.Windows.Forms;
 
 namespace PiccoleImpronte
 {
     public partial class FrmSettings : Form
     {
-        #region Load
-        public FrmSettings(string user)
+        private Utility _ut;
+
+        #region Constructor
+        public FrmSettings(Utility ut)
         {
             InitializeComponent();
-            this.BackColor = Utility.GetColorToForms(user);
-            tabBtdGold.BackColor = Utility.GetColorToRoom(TypeOfPrenotation.GoldRoom);
-            tabBtdSilver.BackColor = Utility.GetColorToRoom(TypeOfPrenotation.SilverRoom);
-            tabBtdTwoRooms.BackColor = Utility.GetColorToRoom(TypeOfPrenotation.TwoRoom);
-            tabExclusive.BackColor = Utility.GetColorToRoom(TypeOfPrenotation.Exclusive);
-        }
-
-        private void FrmSettings_Load(object sender, EventArgs e)
-        {
-            var users = Utility.SplitAndOrdeBy(Properties.Settings.Default.Utenti);
-            var outflows = Utility.SplitAndOrdeBy(Properties.Settings.Default.Uscite);
-            var revenue = Utility.SplitAndOrdeBy(Properties.Settings.Default.Entrate);
-            Utility.ComboBoxItemsAdd(cmbUser, users);
-            Utility.ComboBoxItemsAdd(cmbTypeOutflows, outflows);
-            Utility.ComboBoxItemsAdd(cmbTypeRevenue, revenue);
-            LoadBirthday();
+            _ut = ut;
+            this.BackColor = _ut.GetColorToForms(_ut.user);
+            tabBtdGold.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.GoldRoom);
+            tabBtdSilver.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.SilverRoom);
+            tabBtdTwoRooms.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.TwoRoom);
+            tabExclusive.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.Exclusive);
         }
         #endregion
+
+        #region Private
+        private void FrmSettings_Load(object sender, EventArgs e)
+        {
+            var users = _ut.SplitAndOrdeBy(Properties.Settings.Default.Utenti);
+            var outflows = _ut.SplitAndOrdeBy(Properties.Settings.Default.Uscite);
+            var revenue = _ut.SplitAndOrdeBy(Properties.Settings.Default.Entrate);
+            _ut.ComboBoxItemsAdd(cmbUser, users);
+            _ut.ComboBoxItemsAdd(cmbTypeOutflows, outflows);
+            _ut.ComboBoxItemsAdd(cmbTypeRevenue, revenue);
+            LoadBirthday();
+        }
 
         #region User
         private void btnAddUser_Click(object sender, EventArgs e)
@@ -38,9 +41,9 @@ namespace PiccoleImpronte
 
         private void btnRemuveUser_Click(object sender, EventArgs e)
         {
-            if (Utility.GetIsStaticUser(cmbUser.Text))
+            if (_ut.GetIsStaticUser(cmbUser.Text))
             {
-                Utility.GetMessage(string.Format(Utility.msgStaticUser, cmbUser.Text), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                _ut.GetMessage(string.Format(Translate.msgStaticUser, cmbUser.Text), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
@@ -174,6 +177,7 @@ namespace PiccoleImpronte
 
             Properties.Settings.Default.Save();
         }
+        #endregion
         #endregion
     }
 }

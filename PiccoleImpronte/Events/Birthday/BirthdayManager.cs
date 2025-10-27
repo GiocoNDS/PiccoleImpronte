@@ -3,31 +3,34 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-namespace PiccoleImpronte.Classes
+namespace PiccoleImpronte.Events.Birthday
 {
-    public class Birthday : ClassBase
+    public class BirthdayManager : EventEntryBase
     {
-        private string _dirBirthday, _fileBirthday;
         private bool _holidayDay;
 
-        public string FirstName, LastName, PhoneNumber;
-        public int NumOfChildren, NumMaxChildren;
-        public bool CleaningRoom, IsPaid;
-        public decimal ExtraTime, Deposit;
-        public TypeOfPrenotation TypeOfPrenotation;
-        public TimeSpan HourToStart;
-        public DateTime Date;
+        // Proprietà
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string PhoneNumber { get; set; }
+        public int NumOfChildren { get; set; }
+        public int NumMaxChildren { get; set; }
+        public bool CleaningRoom { get; set; }
+        public bool IsPaid { get; set; }
+        public decimal ExtraTime { get; set; }
+        public decimal Deposit { get; set; }
+        public TypeOfPrenotation TypeOfPrenotation { get; set; }
+        public TimeSpan HourToStart { get; set; }
+        public DateTime Date { get; set; }
 
-        #region Load
+        #region Constructor
         /// <summary>
         /// Creazione per il pagamento
         /// </summary>
         /// <param name="user"></param>
         /// <param name="tp"></param>
-        public Birthday(string user, string tp = "") : base(user)
+        public BirthdayManager(Utility ut = null, string tp = "") : base(ut)
         {
-            CreationFolders();
-            _fileBirthday = Path.Combine(_dirBirthday, $"{_fileAccountingTitle}_birthday.txt");
             NumOfChildren = NumMaxChildren = 0;
             Deposit = 0;
             IsPaid = false;
@@ -53,26 +56,17 @@ namespace PiccoleImpronte.Classes
         /// <param name="silverRoom"></param>
         /// <param name="twoRooms"></param>
         /// <param name="exclusive"></param>
-        public Birthday(bool holidayDay, bool isMorning, bool goldRoom, bool silverRoom, bool twoRooms, bool exclusive) : base()
+        public BirthdayManager(Utility ut, bool holidayDay, bool isMorning, bool goldRoom, bool silverRoom, bool twoRooms, bool exclusive) : base(ut)
         {
-            CreationFolders();
-            _fileBirthday = Path.Combine(_dirBirthday, $"{_fileAccountingTitle}_birthday.txt");
             _holidayDay = holidayDay;
             HourToStart = GetHourToStart(holidayDay, isMorning);
             TypeOfPrenotation = GetTypeOfPrenotation(goldRoom, silverRoom, twoRooms, exclusive);
             Deposit = 0;
             IsPaid = false;
         }
+        #endregion
 
-        private void CreationFolders()
-        {
-            _dirBirthday = Path.Combine(_appStartupPath, ".brd");
-            if (!Directory.Exists(_dirBirthday))
-                Directory.CreateDirectory(_dirBirthday);
-            DirectoryInfo folder = new DirectoryInfo(_dirBirthday);
-            folder.Attributes |= FileAttributes.Hidden;
-        }
-
+        #region Private
         private TimeSpan GetHourToStart(bool holidayDay, bool isMorning)
         {
             TimeSpan hourToStart;
@@ -97,8 +91,58 @@ namespace PiccoleImpronte.Classes
                 return TypeOfPrenotation.TwoRoom;
             return TypeOfPrenotation.Exclusive;
         }
+
+        //Restituisce il testo da andare a mettere nei file
+        private string GetTextForTypeOfPrenotation(TypeOfPrenotation typeOfPrenotation)
+        {
+            switch (typeOfPrenotation)
+            {
+                case TypeOfPrenotation.GoldRoom: return Translate.RoomNameGold;
+                case TypeOfPrenotation.SilverRoom: return Translate.RoomNameSilver;
+                case TypeOfPrenotation.TwoRoom: return Translate.RoomNameTwoRoom;
+                case TypeOfPrenotation.Exclusive: return Translate.RoomNameExclusive;
+            }
+            return "";
+        }
+
+        private bool WriteLinesInFile(string file, List<string> lines, bool useTitle = true)
+        {
+            var fileExists = File.Exists(file);
+
+            using (StreamWriter sw = new StreamWriter(file, fileExists))
+            {
+                if (!fileExists && useTitle)
+                    sw.WriteLine(Translate.TitleBirthday);
+                foreach (var line in lines)
+                {
+                    sw.WriteLine(line);
+                }
+                sw.Close();
+            }
+            return true;
+        }
+
+        // Conversione delle stringe lette dal file in Compleanni
+        private BirthdayManager ConvertToBirday(string birthdaysStr)
+        {
+            var aux = birthdaysStr.Split(';');
+            return new BirthdayManager(null, aux[4])
+            {
+                Date = Convert.ToDateTime(aux[0]),
+                FirstName = aux[1],
+                LastName = aux[2],
+                PhoneNumber = aux[3],
+                HourToStart = TimeSpan.Parse(aux[5]),
+                ExtraTime = Convert.ToInt32(aux[6]),
+                CleaningRoom = Convert.ToBoolean(aux[7]),
+                Deposit = Convert.ToDecimal(aux[8]),
+                NumOfChildren = Convert.ToInt32(aux[9]),
+                IsPaid = Convert.ToBoolean(aux[10]),
+            };
+        }
         #endregion
 
+        #region Public
         /// <summary>
         /// Inserimento del nuova Caparra per il Compleanno
         /// </summary>
@@ -106,9 +150,9 @@ namespace PiccoleImpronte.Classes
         public void SetNewLineForFile(decimal amount, bool deposit = true)
         {
             if (deposit)
-                SetNewLineForFile($"{_roomStr} {Utility.Deposit}", _description, amount, false);
+                SetNewLineForFile($"{_roomStr} {Translate.Deposit}", _description, amount, false);
             else
-                SetNewLineForFile($"{GetTextForTypeOfPrenotation(TypeOfPrenotation)} {Utility.Payment}", _description, amount, false);
+                SetNewLineForFile($"{GetTextForTypeOfPrenotation(TypeOfPrenotation)} {Translate.Payment}", _description, amount, false);
         }
 
         /// <summary>
@@ -157,13 +201,13 @@ namespace PiccoleImpronte.Classes
             _roomStr = GetTextForTypeOfPrenotation(TypeOfPrenotation);
 
             if ((ExtraTime > (decimal)0.0) && CleaningRoom)
-                _description = $"{Utility.ExtraTime} e {Utility.ExtraCleaning}";
+                _description = $"{Translate.ExtraTime} e {Translate.ExtraCleaning}";
             else
             {
                 if (ExtraTime > (decimal)0.0)
-                    _description = Utility.ExtraTime;
+                    _description = Translate.ExtraTime;
                 if (CleaningRoom)
-                    _description = Utility.ExtraCleaning;
+                    _description = Translate.ExtraCleaning;
             }
             return amount;
         }
@@ -180,7 +224,7 @@ namespace PiccoleImpronte.Classes
             {
                 case TypeOfPrenotation.GoldRoom:
                     {
-                        roomStr = Utility.RoomNameGold;
+                        roomStr = Translate.RoomNameGold;
                         if (_holidayDay)
                         {
                             amount = Properties.Settings.Default.Compleanno_SalaOro_Festivo;
@@ -198,7 +242,7 @@ namespace PiccoleImpronte.Classes
 
                 case TypeOfPrenotation.SilverRoom:
                     {
-                        roomStr = Utility.RoomNameSilver;
+                        roomStr = Translate.RoomNameSilver;
                         if (_holidayDay)
                         {
                             amount = Properties.Settings.Default.Compleanno_SalaArgento_Festivo;
@@ -216,7 +260,7 @@ namespace PiccoleImpronte.Classes
 
                 case TypeOfPrenotation.TwoRoom:
                     {
-                        roomStr = Utility.RoomNameTwoRoom;
+                        roomStr = Translate.RoomNameTwoRoom;
                         if (_holidayDay)
                         {
                             amount = Properties.Settings.Default.Compleanno_DueSale_Festivo;
@@ -234,7 +278,7 @@ namespace PiccoleImpronte.Classes
 
                 case TypeOfPrenotation.Exclusive:
                     {
-                        roomStr = Utility.RoomNameExclusive;
+                        roomStr = Translate.RoomNameExclusive;
                         if (_holidayDay)
                         {
                             amount = Properties.Settings.Default.Compleanno_Esclusiva;
@@ -244,26 +288,9 @@ namespace PiccoleImpronte.Classes
                     }
                     break;
             }
-            SetNewLineForFile($"{roomStr} {Utility.Payment}", $"{FirstName} {LastName} {PhoneNumber}", amount, false);
+            SetNewLineForFile($"{roomStr} {Translate.Payment}", $"{FirstName} {LastName} {PhoneNumber}", amount, false);
             //newLineForFile = string.Format(Utility.CsvLayout, DateTime.Now.ToString(Utility.ddMMyyyy), $"{roomStr} {Utility.Payment}", $"{FirstName} {LastName} {PhoneNumber}", amount, _user);
             return amount;
-        }
-
-        /// <summary>
-        /// Restituisce il testo da andare a mettere nei file
-        /// </summary>
-        /// <param name="typeOfPrenotation"></param>
-        /// <returns></returns>
-        private string GetTextForTypeOfPrenotation(TypeOfPrenotation typeOfPrenotation)
-        {
-            switch (typeOfPrenotation)
-            {
-                case TypeOfPrenotation.GoldRoom: return Utility.RoomNameGold;
-                case TypeOfPrenotation.SilverRoom: return Utility.RoomNameSilver;
-                case TypeOfPrenotation.TwoRoom: return Utility.RoomNameTwoRoom;
-                case TypeOfPrenotation.Exclusive: return Utility.RoomNameExclusive;
-            }
-            return "";
         }
 
         /// <summary>
@@ -273,10 +300,9 @@ namespace PiccoleImpronte.Classes
         /// <returns></returns>
         public bool SaveBirthday(decimal amount)
         {
-            Utility.CreatedDirectory(_dirBirthday);
             try
             {
-                var allFileLines = Utility.ReadFile(_fileBirthday);
+                var allFileLines = _ut.ReadFile(_ut.fileBirthday);
                 var lines = new List<string>();
                 if (allFileLines.Count > 1)
                     lines.AddRange(allFileLines.Skip(1));
@@ -284,7 +310,7 @@ namespace PiccoleImpronte.Classes
                 var linesOrderByDate = lines
                     .OrderBy(line => DateTime.ParseExact(line.Split(';')[0], "yyyy-MM-dd", null))
                     .ToList();
-                return WriteLinesInFile(_fileBirthday, lines);
+                return WriteLinesInFile(_ut.fileBirthday, lines);
             }
             catch
             {
@@ -292,16 +318,15 @@ namespace PiccoleImpronte.Classes
             }
         }
 
-        #region Read Birday to Date
         /// <summary>
         /// Lettura della lista dei compleanni di una specifica data
         /// </summary>
         /// <param name="dateToSearch"></param>
         /// <param name="user"></param>
-        public List<Birthday> ReadDataForDate(DateTime dateToSearch, string user)
+        public List<BirthdayManager> ReadDataForDate(DateTime dateToSearch, string user)
         {
-            var lines = Utility.ReadFile(_fileBirthday);
-            var birthdays = new List<Birthday>();
+            var lines = _ut.ReadFile(_ut.fileBirthday);
+            var birthdays = new List<BirthdayManager>();
             foreach (var line in lines)
             {
                 var parts = line.Split(';');
@@ -314,40 +339,16 @@ namespace PiccoleImpronte.Classes
         }
 
         /// <summary>
-        /// Conversione delle stringe lette dal file in Compleanni
-        /// </summary>
-        /// <param name="birthdaysStr"></param>
-        /// <returns></returns>
-        private Birthday ConvertToBirday(string birthdaysStr)
-        {
-            var aux = birthdaysStr.Split(';');
-            return new Birthday(_user, aux[4])
-            {
-                Date = Convert.ToDateTime(aux[0]),
-                FirstName = aux[1],
-                LastName = aux[2],
-                PhoneNumber = aux[3],
-                HourToStart = TimeSpan.Parse(aux[5]),
-                ExtraTime = Convert.ToInt32(aux[6]),
-                CleaningRoom = Convert.ToBoolean(aux[7]),
-                Deposit = Convert.ToDecimal(aux[8]),
-                NumOfChildren = Convert.ToInt32(aux[9]),
-                IsPaid = Convert.ToBoolean(aux[10]),
-            };
-        }
-        #endregion
-
-        /// <summary>
         /// Aggiornamento stato del compleanno
         /// </summary>
         /// <returns></returns>
         public bool RefreshPaymewnt(bool pay = true)
         {
-            string tempPath = Path.Combine(_dirBirthday, "tmp");
+            string tempPath = Path.Combine(_ut.dirBirthday, "tmp");
             var findLine = $"{Date:yyyy-MM-dd};{FirstName};{LastName};{PhoneNumber};{TypeOfPrenotation};{HourToStart};{ExtraTime};{CleaningRoom};{Deposit};";
 
-            _fileBirthday = Path.Combine(_dirBirthday, $"{_fileAccountingTitle}_birthday.txt");
-            var lines = Utility.ReadFile(_fileBirthday);
+            _ut.fileBirthday = Path.Combine(_ut.dirBirthday, $"{_ut.fileAccountingTitle}_birthday.txt");
+            var lines = _ut.ReadFile(_ut.fileBirthday);
 
             for (int i = 0; i < lines.Count; i++)
             {
@@ -364,28 +365,12 @@ namespace PiccoleImpronte.Classes
             File.Delete(tempPath);
             if (WriteLinesInFile(tempPath, lines, false))
             {
-                File.Delete(_fileBirthday);
-                File.Move(tempPath, _fileBirthday);
+                File.Delete(_ut.fileBirthday);
+                File.Move(tempPath, _ut.fileBirthday);
                 return true;
             }
             return false;
         }
-
-        private bool WriteLinesInFile(string file, List<string> lines, bool useTitle = true)
-        {
-            var fileExists = File.Exists(file);
-
-            using (StreamWriter sw = new StreamWriter(file, fileExists))
-            {
-                if (!fileExists && useTitle)
-                    sw.WriteLine(Utility.TitleBirthday);
-                foreach (var line in lines)
-                {
-                    sw.WriteLine(line);
-                }
-                sw.Close();
-            }
-            return true;
-        }
+        #endregion
     }
 }

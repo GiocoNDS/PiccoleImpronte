@@ -1,4 +1,4 @@
-﻿namespace PiccoleImpronte.Classes
+﻿namespace PiccoleImpronte
 {
     public enum TypeOfPrenotation
     {
