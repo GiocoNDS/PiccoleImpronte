@@ -49,59 +49,67 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Classes\Category\Camps\Camp.cs" />
-    <Compile Include="Classes\Category\Birthday.cs" />
-    <Compile Include="Classes\Category\Camps\EasterCamp.cs" />
-    <Compile Include="Classes\Category\Camps\SummerCamp.cs" />
-    <Compile Include="Classes\Category\Camps\WinterCamp.cs" />
-    <Compile Include="Classes\ClassBase.cs" />
-    <Compile Include="Classes\Category\EntrancesToPlayground.cs" />
-    <Compile Include="Classes\Utilitys\Enums.cs" />
-    <Compile Include="Classes\Utilitys\Utility.cs" />
-    <Compile Include="Forms\FrmBirthday.cs">
+    <Compile Include="Camps\Camp.cs" />
+    <Compile Include="Camps\EasterCamp.cs" />
+    <Compile Include="Camps\SummerCamp.cs" />
+    <Compile Include="Camps\WinterCamp.cs" />
+    <Compile Include="Events\Birthday\BirthdayManager.cs" />
+    <Compile Include="Events\Birthday\FrmBirthday.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\FrmBirthday.Designer.cs">
+    <Compile Include="Events\Birthday\FrmBirthday.Designer.cs">
       <DependentUpon>FrmBirthday.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\FrmMain.cs">
+    <Compile Include="Events\Birthday\ucBirthday.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Events\Birthday\ucBirthday.Designer.cs">
+      <DependentUpon>ucBirthday.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Events\Birthday\ucBirthdayCalendar.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Events\Birthday\ucBirthdayCalendar.Designer.cs">
+      <DependentUpon>ucBirthdayCalendar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Events\EventEntryBase.cs" />
+    <Compile Include="Events\GenericEntranceOrExit.cs" />
+    <Compile Include="Events\PlaygroundEntranceManager.cs" />
+    <Compile Include="Utilitys\Enums.cs" />
+    <Compile Include="UtilityForms\FrmLogIn.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\FrmMain.Designer.cs">
-      <DependentUpon>FrmMain.cs</DependentUpon>
+    <Compile Include="UtilityForms\FrmLogIn.Designer.cs">
+      <DependentUpon>FrmLogIn.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\FrmSettings.cs">
+    <Compile Include="UtilityForms\FrmSettings.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\FrmSettings.Designer.cs">
+    <Compile Include="UtilityForms\FrmSettings.Designer.cs">
       <DependentUpon>FrmSettings.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\FrmLogIn.cs">
+    <Compile Include="Utilitys\Translate.cs" />
+    <Compile Include="FrmMain.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\FrmLogIn.Designer.cs">
-      <DependentUpon>FrmLogIn.cs</DependentUpon>
+    <Compile Include="FrmMain.Designer.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Settings.cs" />
-    <Compile Include="UserControls\ucEvent.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\ucEvent.Designer.cs">
-      <DependentUpon>ucEvent.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="Forms\FrmBirthday.resx">
+    <Compile Include="Utilitys\Utility.cs" />
+    <EmbeddedResource Include="Events\Birthday\FrmBirthday.resx">
       <DependentUpon>FrmBirthday.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\FrmMain.resx">
+    <EmbeddedResource Include="Events\Birthday\ucBirthday.resx">
+      <DependentUpon>ucBirthday.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Events\Birthday\ucBirthdayCalendar.resx">
+      <DependentUpon>ucBirthdayCalendar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMain.resx">
       <DependentUpon>FrmMain.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\FrmSettings.resx">
-      <DependentUpon>FrmSettings.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\FrmLogIn.resx">
-      <DependentUpon>FrmLogIn.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -113,8 +121,11 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="UserControls\ucEvent.resx">
-      <DependentUpon>ucEvent.cs</DependentUpon>
+    <EmbeddedResource Include="UtilityForms\FrmLogIn.resx">
+      <DependentUpon>FrmLogIn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UtilityForms\FrmSettings.resx">
+      <DependentUpon>FrmSettings.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>PublicSettingsSingleFileGenerator</Generator>
@@ -148,5 +159,6 @@
     <None Include="Resources\ContabiliàN.png" />
     <None Include="Resources\Contabilià.png" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

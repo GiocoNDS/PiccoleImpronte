@@ -1,6 +1,6 @@
-﻿namespace PiccoleImpronte.UserControls
+﻿namespace PiccoleImpronte.Events.Birthday
 {
-    partial class ucEvent
+    partial class ucBirthdayCalendar
     {
         /// <summary> 
         /// Variabile di progettazione necessaria.
@@ -258,14 +258,14 @@
             this.tmrRefresh.Interval = 1000;
             this.tmrRefresh.Tick += new System.EventHandler(this.tmrRefresh_Tick);
             // 
-            // ucEvent
+            // ucBirthdayCalendar
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.tabEvent);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(6);
-            this.Name = "ucEvent";
+            this.Name = "ucBirthdayCalendar";
             this.Size = new System.Drawing.Size(340, 380);
             this.Load += new System.EventHandler(this.ucEvent_Load);
             this.tabEvent.ResumeLayout(false);

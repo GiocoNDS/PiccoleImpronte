@@ -92,7 +92,6 @@
             this.Name = "FrmLogIn";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Log-In";
-            this.Load += new System.EventHandler(this.FrmUtente_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

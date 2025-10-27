@@ -1,14 +1,20 @@
-﻿namespace PiccoleImpronte.Classes
+﻿namespace PiccoleImpronte.Events
 {
-    public class EntrancesToPlayground : ClassBase
+    public class PlaygroundEntranceManager : EventEntryBase
     {
         private int _package;
 
-        public EntrancesToPlayground(string user):base(user) 
+        #region Constructor
+        public PlaygroundEntranceManager(Utility ut) : base(ut)
         {
             _package = Properties.Settings.Default.ParcoGiochi_Pacchetti;
         }
+        #endregion
 
+        #region Private
+        #endregion
+
+        #region Public
         /// <summary>
         /// Calcolo della tariffa dell'ingresso
         /// </summary>
@@ -23,25 +29,25 @@
                 case TypeOfEntrancesToPlayground.IncrementedWeekly:
                     {
                         amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Settimanale;
-                        _roomStr = Utility.PlayGround;
+                        _roomStr = Translate.PlayGround;
                     }
                     break;
                 case TypeOfEntrancesToPlayground.IncrementedHoliday:
                     {
                         amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Festivo;
-                        _roomStr = Utility.PlayGround;
+                        _roomStr = Translate.PlayGround;
                     }
                     break;
                 case TypeOfEntrancesToPlayground.PackageWeekly:
                     {
                         amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Settimanale;
-                        _roomStr = $"{Utility.Packet} {Utility.PlayGround}";
+                        _roomStr = $"{Translate.Packet} {Translate.PlayGround}";
                     }
                     break;
                 case TypeOfEntrancesToPlayground.PackageHoliday:
                     {
                         amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Festivo;
-                        _roomStr = $"{Utility.Packet} {Utility.PlayGround}";
+                        _roomStr = $"{Translate.Packet} {Translate.PlayGround}";
                     }
                     break;
             }
@@ -58,5 +64,6 @@
         {
             SetNewLineForFile(_roomStr, _description, amount, false);
         }
+        #endregion
     }
 }

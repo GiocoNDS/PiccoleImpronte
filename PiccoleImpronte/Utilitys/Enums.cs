@@ -1,7 +1,8 @@
-﻿namespace PiccoleImpronte.Classes
+﻿namespace PiccoleImpronte
 {
     public enum TypeOfPrenotation
     {
+        None,
         GoldRoom,
         SilverRoom,
         TwoRoom,

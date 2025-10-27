@@ -4,9 +4,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PiccoleImpronte.Classes.Category
+namespace PiccoleImpronte.Camps
 {
     public class SummerCamp : Camp
     {
+        #region Constructor
+        #endregion
+
+        #region Private
+        #endregion
+
+        #region Public
+        #endregion
     }
 }
