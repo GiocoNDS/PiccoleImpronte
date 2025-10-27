@@ -39,7 +39,7 @@
                              msgStaticUser = "Questo utente {0} non può essere rimosso essendo la proprietaria",
                              msgUserWrong = "L'utente scelto non è valido. {0} non è presente.",
                              msgHaventCalculatedAmount = "Non è stata calcolata nessuna caparra per il compleanno",
-                             msgInsertNotOk = "Salvataggio non eseguito";
+                             msgInsertNotOk = "Salvataggio non eseguito", msgNotHolidayDayToExclusive = "Non si può prendere il parco in esclusiva durante la settimana.";
 
         public static string msgTitle_Information = "Information",
                              msgInsertOk = "{0} inserito",

@@ -7,7 +7,7 @@ namespace PiccoleImpronte.Events
     {
         public Utility _ut {get; private set;}
             
-        private string _accounting = "Contabilità", _fileAccountingYear;
+        private string _accounting = "Contabilità";
         protected string _newItems, _user, _roomStr = "", _description = "";
 
         public string newLineForFile { get; set; }
@@ -94,7 +94,7 @@ namespace PiccoleImpronte.Events
                 _ut.WriteMoreLinesInFile(fileAccountingPrev, lines);
                 // Insert last Month in General Accounting
                 lines.Insert(0, Translate.CsvEnd);
-                _ut.WriteMoreLinesInFile(_fileAccountingYear, lines);
+                _ut.WriteMoreLinesInFile(_ut.fileAccountingYear, lines);
                 return true;
             }
             return false;
@@ -128,7 +128,7 @@ namespace PiccoleImpronte.Events
 
                 foreach (string file in files)
                 {
-                    if (file != _ut.fileAccounting && file != _fileAccountingYear)
+                    if (file != _ut.fileAccounting && file != _ut.fileAccountingYear)
                     {
                         if (file != fileAccountingPrev)
                         {

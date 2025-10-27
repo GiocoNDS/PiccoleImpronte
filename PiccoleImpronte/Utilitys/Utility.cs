@@ -25,7 +25,6 @@ namespace PiccoleImpronte
         public string fileAccountingTitle { get; set; }
         public string fileAccounting { get; set; }
         public string fileAccountingDark { get; set; }
-        public string fileBirthday { get; set; }
         public string fileNotes { get; set; }
 
         public string user;
@@ -69,7 +68,6 @@ namespace PiccoleImpronte
                 Directory.CreateDirectory(dirBirthday);
             DirectoryInfo folder = new DirectoryInfo(dirBirthday);
             folder.Attributes |= FileAttributes.Hidden;
-            fileBirthday = Path.Combine(dirBirthday, $"{fileAccountingTitle}_birthday.txt");
         }
         #endregion
 
@@ -88,11 +86,10 @@ namespace PiccoleImpronte
 
         #region Day Manager
         // Ritorna se è un giorno Festivo
-        private static bool GetIsHoliday()
+        private static bool GetIsHoliday(DateTime at)
         {
-            var today = DateTime.Today;
-            bool isWeekend = today.DayOfWeek == DayOfWeek.Saturday || today.DayOfWeek == DayOfWeek.Sunday;
-            bool italianHoliday = ItalianHoliday(today);
+            bool isWeekend = at.DayOfWeek == DayOfWeek.Saturday || at.DayOfWeek == DayOfWeek.Sunday;
+            bool italianHoliday = ItalianHoliday(at);
             return isWeekend || italianHoliday;
         }
 
@@ -295,10 +292,10 @@ namespace PiccoleImpronte
         /// <param name="chkMorning"></param>
         /// <param name="holidayDay"></param>
         /// <param name="isMorning"></param>
-        public void GetHolidayDayAndIsMorning(bool chkHoliday, bool chkWeekly, bool chkMorning, out bool holidayDay, out bool isMorning)
+        public void GetHolidayDayAndIsMorning(DateTime at, bool chkHoliday, bool chkWeekly, bool chkMorning, out bool holidayDay, out bool isMorning)
         {
             isMorning = false;
-            holidayDay = GetIsHoliday();
+            holidayDay = GetIsHoliday(at);
 
             if (chkHoliday)
                 holidayDay = true;

@@ -8,6 +8,7 @@ namespace PiccoleImpronte.Events.Birthday
     public class BirthdayManager : EventEntryBase
     {
         private bool _holidayDay;
+        private string fileBirthday;
 
         // Proprietà
         public string FirstName { get; set; }
@@ -27,24 +28,14 @@ namespace PiccoleImpronte.Events.Birthday
         /// <summary>
         /// Creazione per il pagamento
         /// </summary>
-        /// <param name="user"></param>
+        /// <param name="at"></param>
+        /// <param name="ut"></param>
         /// <param name="tp"></param>
-        public BirthdayManager(Utility ut = null, string tp = "") : base(ut)
+        public BirthdayManager(Utility ut) : base(ut)
         {
             NumOfChildren = NumMaxChildren = 0;
             Deposit = 0;
             IsPaid = false;
-            if (tp != "")
-            {
-                Enum.TryParse(tp, out TypeOfPrenotation typeOfPrenotation);
-                TypeOfPrenotation = typeOfPrenotation;
-                switch (typeOfPrenotation)
-                {
-                    case TypeOfPrenotation.GoldRoom: NumMaxChildren = 25; break;
-                    case TypeOfPrenotation.SilverRoom: NumMaxChildren = 20; break;
-                    default: NumMaxChildren = 45; break;
-                }
-            }
         }
 
         /// <summary>
@@ -56,11 +47,10 @@ namespace PiccoleImpronte.Events.Birthday
         /// <param name="silverRoom"></param>
         /// <param name="twoRooms"></param>
         /// <param name="exclusive"></param>
-        public BirthdayManager(Utility ut, bool holidayDay, bool isMorning, bool goldRoom, bool silverRoom, bool twoRooms, bool exclusive) : base(ut)
+        public BirthdayManager(Utility ut, DateTime at) : base(ut)
         {
-            _holidayDay = holidayDay;
-            HourToStart = GetHourToStart(holidayDay, isMorning);
-            TypeOfPrenotation = GetTypeOfPrenotation(goldRoom, silverRoom, twoRooms, exclusive);
+            fileBirthday = Path.Combine(ut.dirBirthday, $"{at.ToString("yyyy-MM").Replace('-', '_')}_birthday.txt");
+           
             Deposit = 0;
             IsPaid = false;
         }
@@ -81,6 +71,7 @@ namespace PiccoleImpronte.Events.Birthday
             }
             return hourToStart;
         }
+       
         private TypeOfPrenotation GetTypeOfPrenotation(bool goldRoom, bool silverRoom, bool twoRooms, bool exclusive)
         {
             if (goldRoom)
@@ -122,27 +113,32 @@ namespace PiccoleImpronte.Events.Birthday
             return true;
         }
 
-        // Conversione delle stringe lette dal file in Compleanni
-        private BirthdayManager ConvertToBirday(string birthdaysStr)
+        private TypeOfPrenotation ConvertTypeOfPrenotation(string tp)
         {
-            var aux = birthdaysStr.Split(';');
-            return new BirthdayManager(null, aux[4])
+            if (tp != "")
             {
-                Date = Convert.ToDateTime(aux[0]),
-                FirstName = aux[1],
-                LastName = aux[2],
-                PhoneNumber = aux[3],
-                HourToStart = TimeSpan.Parse(aux[5]),
-                ExtraTime = Convert.ToInt32(aux[6]),
-                CleaningRoom = Convert.ToBoolean(aux[7]),
-                Deposit = Convert.ToDecimal(aux[8]),
-                NumOfChildren = Convert.ToInt32(aux[9]),
-                IsPaid = Convert.ToBoolean(aux[10]),
-            };
+                Enum.TryParse(tp, out TypeOfPrenotation typeOfPrenotation);
+                TypeOfPrenotation = typeOfPrenotation;
+                switch (typeOfPrenotation)
+                {
+                    case TypeOfPrenotation.GoldRoom: NumMaxChildren = 25; break;
+                    case TypeOfPrenotation.SilverRoom: NumMaxChildren = 20; break;
+                    default: NumMaxChildren = 45; break;
+                }
+                return TypeOfPrenotation;
+            }
+            return TypeOfPrenotation.None;
         }
         #endregion
 
         #region Public
+        public void NewBirthday(bool holidayDay, bool isMorning, bool goldRoom, bool silverRoom, bool twoRooms, bool exclusive)
+        {
+            _holidayDay = holidayDay;
+            HourToStart = GetHourToStart(holidayDay, isMorning);
+            TypeOfPrenotation = GetTypeOfPrenotation(goldRoom, silverRoom, twoRooms, exclusive);
+        }
+
         /// <summary>
         /// Inserimento del nuova Caparra per il Compleanno
         /// </summary>
@@ -195,6 +191,7 @@ namespace PiccoleImpronte.Events.Birthday
                     {
                         if (_holidayDay)
                             amount = Properties.Settings.Default.Caparra_Esclusiva;
+                        else _ut.GetMessage(Translate.msgNotHolidayDayToExclusive, System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
                     }
                     break;
             }
@@ -302,7 +299,7 @@ namespace PiccoleImpronte.Events.Birthday
         {
             try
             {
-                var allFileLines = _ut.ReadFile(_ut.fileBirthday);
+                var allFileLines = _ut.ReadFile(fileBirthday);
                 var lines = new List<string>();
                 if (allFileLines.Count > 1)
                     lines.AddRange(allFileLines.Skip(1));
@@ -310,7 +307,7 @@ namespace PiccoleImpronte.Events.Birthday
                 var linesOrderByDate = lines
                     .OrderBy(line => DateTime.ParseExact(line.Split(';')[0], "yyyy-MM-dd", null))
                     .ToList();
-                return WriteLinesInFile(_ut.fileBirthday, lines);
+                return WriteLinesInFile(fileBirthday, lines);
             }
             catch
             {
@@ -325,14 +322,29 @@ namespace PiccoleImpronte.Events.Birthday
         /// <param name="user"></param>
         public List<BirthdayManager> ReadDataForDate(DateTime dateToSearch, string user)
         {
-            var lines = _ut.ReadFile(_ut.fileBirthday);
             var birthdays = new List<BirthdayManager>();
+            fileBirthday = Path.Combine(_ut.dirBirthday, $"{dateToSearch.ToString("yyyy-MM").Replace('-', '_')}_birthday.txt");
+            var lines = _ut.ReadFile(fileBirthday);
             foreach (var line in lines)
             {
                 var parts = line.Split(';');
                 if (DateTime.TryParse(parts[0], out DateTime date) && date.Date == dateToSearch.Date)
                 {
-                    birthdays.Add(ConvertToBirday(line));
+                    var aux = line.Split(';');
+                    birthdays.Add(new BirthdayManager(_ut)
+                    {
+                        Date = Convert.ToDateTime(aux[0]),
+                        FirstName = aux[1],
+                        LastName = aux[2],
+                        PhoneNumber = aux[3],
+                        TypeOfPrenotation = ConvertTypeOfPrenotation(aux[4]),
+                        HourToStart = TimeSpan.Parse(aux[5]),
+                        ExtraTime = Convert.ToInt32(aux[6]),
+                        CleaningRoom = Convert.ToBoolean(aux[7]),
+                        Deposit = Convert.ToDecimal(aux[8]),
+                        NumOfChildren = Convert.ToInt32(aux[9]),
+                        IsPaid = Convert.ToBoolean(aux[10]),
+                    });
                 }
             }
             return birthdays;
@@ -347,8 +359,8 @@ namespace PiccoleImpronte.Events.Birthday
             string tempPath = Path.Combine(_ut.dirBirthday, "tmp");
             var findLine = $"{Date:yyyy-MM-dd};{FirstName};{LastName};{PhoneNumber};{TypeOfPrenotation};{HourToStart};{ExtraTime};{CleaningRoom};{Deposit};";
 
-            _ut.fileBirthday = Path.Combine(_ut.dirBirthday, $"{_ut.fileAccountingTitle}_birthday.txt");
-            var lines = _ut.ReadFile(_ut.fileBirthday);
+            fileBirthday = Path.Combine(_ut.dirBirthday, $"{_ut.fileAccountingTitle}_birthday.txt");
+            var lines = _ut.ReadFile(fileBirthday);
 
             for (int i = 0; i < lines.Count; i++)
             {
@@ -365,8 +377,8 @@ namespace PiccoleImpronte.Events.Birthday
             File.Delete(tempPath);
             if (WriteLinesInFile(tempPath, lines, false))
             {
-                File.Delete(_ut.fileBirthday);
-                File.Move(tempPath, _ut.fileBirthday);
+                File.Delete(fileBirthday);
+                File.Move(tempPath, fileBirthday);
                 return true;
             }
             return false;

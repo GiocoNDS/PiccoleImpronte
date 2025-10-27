@@ -2,6 +2,7 @@
 {
     public enum TypeOfPrenotation
     {
+        None,
         GoldRoom,
         SilverRoom,
         TwoRoom,

@@ -74,7 +74,7 @@ namespace PiccoleImpronte
         private void radSilverRoom_CheckedChanged(object sender, EventArgs e) { tabPage1.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.SilverRoom); }
         private void radTwoRooms_CheckedChanged(object sender, EventArgs e) { tabPage1.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.TwoRoom); }
         private void radExclusive_CheckedChanged(object sender, EventArgs e) { tabPage1.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.Exclusive); }
-        private void chkHoliday_CheckedChanged(object sender, EventArgs e) { chkMorning.Enabled = chkHoliday.Checked; }
+        private void chkHoliday_CheckedChanged(object sender, EventArgs e) { chkMorning.Checked = chkHoliday.Checked; }
         private void chkExtraTime_CheckedChanged(object sender, EventArgs e)
         {
             numExtraTime.Enabled = chkExtraTime.Checked;
@@ -90,8 +90,8 @@ namespace PiccoleImpronte
             {
                 if (!string.IsNullOrEmpty(txtFirstName.Text) && !string.IsNullOrEmpty(txtLastName.Text) && !string.IsNullOrEmpty(txtPhoneNumber.Text))
                 {
-                    _ut.GetHolidayDayAndIsMorning(chkHoliday.Checked, chkWeekly.Checked, chkMorning.Checked, out bool holidayDay, out bool isMorning);
-                    _birthday = new BirthdayManager(_ut, holidayDay, isMorning, radGoldRoom.Checked, radSilverRoom.Checked, radTwoRooms.Checked, radExclusive.Checked)
+                    _ut.GetHolidayDayAndIsMorning(deTDate.Value, chkHoliday.Checked, chkWeekly.Checked, chkMorning.Checked, out bool holidayDay, out bool isMorning);
+                    _birthday = new BirthdayManager(_ut)
                     {
                         Date = deTDate.Value,
                         FirstName = txtFirstName.Text,
@@ -100,6 +100,7 @@ namespace PiccoleImpronte
                         ExtraTime = numExtraTime.Value,
                         CleaningRoom = chkRoomCleaning.Checked,
                     };
+                    _birthday.NewBirthday(holidayDay, isMorning, radGoldRoom.Checked, radSilverRoom.Checked, radTwoRooms.Checked, radExclusive.Checked);
                     numBirthdayImport.Value = _birthday.GetCalculationDeposit();
                 }
                 else _ut.GetMessage(Translate.msgEmptyUserData, MessageBoxButtons.OK, MessageBoxIcon.Error);

@@ -210,7 +210,7 @@ namespace PiccoleImpronte.Events.Birthday
             if (frmMultyAM is null || !frmMultyAM.frmOpened)
                 btnEventMultyAM.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.TwoRoom);
             if (frmMultyPM is null || !frmMultyPM.frmOpened)
-                btnEventMultyAM.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.TwoRoom);
+                btnEventMultyPM.BackColor = _ut.GetColorToRoom(TypeOfPrenotation.TwoRoom);
         }
 
         // Calcola il numero di bambini per il compleanno

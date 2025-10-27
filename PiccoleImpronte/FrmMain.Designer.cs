@@ -835,7 +835,7 @@
             this.tabPage8.Location = new System.Drawing.Point(4, 33);
             this.tabPage8.Name = "tabPage8";
             this.tabPage8.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage8.Size = new System.Drawing.Size(824, 241);
+            this.tabPage8.Size = new System.Drawing.Size(824, 246);
             this.tabPage8.TabIndex = 1;
             this.tabPage8.Text = "Estivi";
             this.tabPage8.UseVisualStyleBackColor = true;
@@ -847,7 +847,7 @@
             this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label16.Location = new System.Drawing.Point(3, 3);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(818, 235);
+            this.label16.Size = new System.Drawing.Size(818, 240);
             this.label16.TabIndex = 4;
             this.label16.Text = "In lavorazione. . .";
             this.label16.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -858,7 +858,7 @@
             this.tabPage9.Location = new System.Drawing.Point(4, 33);
             this.tabPage9.Name = "tabPage9";
             this.tabPage9.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage9.Size = new System.Drawing.Size(824, 241);
+            this.tabPage9.Size = new System.Drawing.Size(824, 246);
             this.tabPage9.TabIndex = 2;
             this.tabPage9.Text = "Invernali";
             this.tabPage9.UseVisualStyleBackColor = true;
@@ -870,7 +870,7 @@
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.Location = new System.Drawing.Point(3, 3);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(818, 235);
+            this.label8.Size = new System.Drawing.Size(818, 240);
             this.label8.TabIndex = 3;
             this.label8.Text = "In lavorazione. . .";
             this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -890,7 +890,7 @@
             // 
             this.tableLayoutPanel6.BackColor = System.Drawing.Color.Transparent;
             this.tableLayoutPanel6.ColumnCount = 3;
-            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 134F));
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 130F));
             this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tableLayoutPanel6.Controls.Add(this.btnInsertTypeRevenue, 0, 3);
@@ -907,8 +907,8 @@
             this.tableLayoutPanel6.RowCount = 4;
             this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
             this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 37F));
-            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46F));
+            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 45F));
             this.tableLayoutPanel6.Size = new System.Drawing.Size(840, 291);
             this.tableLayoutPanel6.TabIndex = 13;
             // 
@@ -916,9 +916,9 @@
             // 
             this.tableLayoutPanel6.SetColumnSpan(this.btnInsertTypeRevenue, 3);
             this.btnInsertTypeRevenue.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnInsertTypeRevenue.Location = new System.Drawing.Point(3, 248);
+            this.btnInsertTypeRevenue.Location = new System.Drawing.Point(3, 249);
             this.btnInsertTypeRevenue.Name = "btnInsertTypeRevenue";
-            this.btnInsertTypeRevenue.Size = new System.Drawing.Size(834, 40);
+            this.btnInsertTypeRevenue.Size = new System.Drawing.Size(834, 39);
             this.btnInsertTypeRevenue.TabIndex = 11;
             this.btnInsertTypeRevenue.Text = "Aggiungi";
             this.btnInsertTypeRevenue.UseVisualStyleBackColor = true;
@@ -928,10 +928,10 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label12.Location = new System.Drawing.Point(815, 213);
+            this.label12.Location = new System.Drawing.Point(815, 211);
             this.label12.Margin = new System.Windows.Forms.Padding(5);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(20, 27);
+            this.label12.Size = new System.Drawing.Size(20, 30);
             this.label12.TabIndex = 6;
             this.label12.Text = "€";
             // 
@@ -939,7 +939,7 @@
             // 
             this.numImportRevenue.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.numImportRevenue.DecimalPlaces = 2;
-            this.numImportRevenue.Location = new System.Drawing.Point(687, 211);
+            this.numImportRevenue.Location = new System.Drawing.Point(687, 209);
             this.numImportRevenue.Maximum = new decimal(new int[] {
             9000,
             0,
@@ -956,7 +956,7 @@
             this.label13.Location = new System.Drawing.Point(5, 45);
             this.label13.Margin = new System.Windows.Forms.Padding(5);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(124, 158);
+            this.label13.Size = new System.Drawing.Size(120, 156);
             this.label13.TabIndex = 3;
             this.label13.Text = "Nota:";
             this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -968,7 +968,7 @@
             this.label14.Location = new System.Drawing.Point(5, 5);
             this.label14.Margin = new System.Windows.Forms.Padding(5);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(124, 30);
+            this.label14.Size = new System.Drawing.Size(120, 30);
             this.label14.TabIndex = 0;
             this.label14.Text = "Tipologia:";
             this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -977,10 +977,10 @@
             // 
             this.tableLayoutPanel6.SetColumnSpan(this.txtNoteRevenue, 2);
             this.txtNoteRevenue.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtNoteRevenue.Location = new System.Drawing.Point(137, 43);
+            this.txtNoteRevenue.Location = new System.Drawing.Point(133, 43);
             this.txtNoteRevenue.Multiline = true;
             this.txtNoteRevenue.Name = "txtNoteRevenue";
-            this.txtNoteRevenue.Size = new System.Drawing.Size(700, 162);
+            this.txtNoteRevenue.Size = new System.Drawing.Size(704, 160);
             this.txtNoteRevenue.TabIndex = 2;
             // 
             // cmbTypeRevenue
@@ -988,19 +988,19 @@
             this.tableLayoutPanel6.SetColumnSpan(this.cmbTypeRevenue, 2);
             this.cmbTypeRevenue.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cmbTypeRevenue.FormattingEnabled = true;
-            this.cmbTypeRevenue.Location = new System.Drawing.Point(137, 3);
+            this.cmbTypeRevenue.Location = new System.Drawing.Point(133, 3);
             this.cmbTypeRevenue.Name = "cmbTypeRevenue";
-            this.cmbTypeRevenue.Size = new System.Drawing.Size(700, 32);
+            this.cmbTypeRevenue.Size = new System.Drawing.Size(704, 32);
             this.cmbTypeRevenue.TabIndex = 1;
             // 
             // label15
             // 
             this.label15.AutoSize = true;
             this.label15.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label15.Location = new System.Drawing.Point(5, 213);
+            this.label15.Location = new System.Drawing.Point(5, 211);
             this.label15.Margin = new System.Windows.Forms.Padding(5);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(124, 27);
+            this.label15.Size = new System.Drawing.Size(120, 30);
             this.label15.TabIndex = 5;
             this.label15.Text = "Importo";
             this.label15.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1020,7 +1020,7 @@
             // 
             this.tableLayoutPanel8.BackColor = System.Drawing.Color.Transparent;
             this.tableLayoutPanel8.ColumnCount = 3;
-            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 134F));
+            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 130F));
             this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tableLayoutPanel8.Controls.Add(this.label11, 2, 2);
@@ -1037,7 +1037,7 @@
             this.tableLayoutPanel8.RowCount = 4;
             this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
             this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 39F));
+            this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
             this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 45F));
             this.tableLayoutPanel8.Size = new System.Drawing.Size(840, 291);
             this.tableLayoutPanel8.TabIndex = 13;
@@ -1046,10 +1046,10 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label11.Location = new System.Drawing.Point(815, 212);
+            this.label11.Location = new System.Drawing.Point(815, 211);
             this.label11.Margin = new System.Windows.Forms.Padding(5);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(20, 29);
+            this.label11.Size = new System.Drawing.Size(20, 30);
             this.label11.TabIndex = 6;
             this.label11.Text = "€";
             // 
@@ -1057,7 +1057,7 @@
             // 
             this.numImportOutflows.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.numImportOutflows.DecimalPlaces = 2;
-            this.numImportOutflows.Location = new System.Drawing.Point(687, 210);
+            this.numImportOutflows.Location = new System.Drawing.Point(687, 209);
             this.numImportOutflows.Maximum = new decimal(new int[] {
             9000,
             0,
@@ -1074,7 +1074,7 @@
             this.label9.Location = new System.Drawing.Point(5, 45);
             this.label9.Margin = new System.Windows.Forms.Padding(5);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(124, 157);
+            this.label9.Size = new System.Drawing.Size(120, 156);
             this.label9.TabIndex = 3;
             this.label9.Text = "Nota:";
             this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1086,7 +1086,7 @@
             this.label7.Location = new System.Drawing.Point(5, 5);
             this.label7.Margin = new System.Windows.Forms.Padding(5);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(124, 30);
+            this.label7.Size = new System.Drawing.Size(120, 30);
             this.label7.TabIndex = 0;
             this.label7.Text = "Tipologia:";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1095,10 +1095,10 @@
             // 
             this.tableLayoutPanel8.SetColumnSpan(this.txtNoteOutflows, 2);
             this.txtNoteOutflows.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtNoteOutflows.Location = new System.Drawing.Point(137, 43);
+            this.txtNoteOutflows.Location = new System.Drawing.Point(133, 43);
             this.txtNoteOutflows.Multiline = true;
             this.txtNoteOutflows.Name = "txtNoteOutflows";
-            this.txtNoteOutflows.Size = new System.Drawing.Size(700, 161);
+            this.txtNoteOutflows.Size = new System.Drawing.Size(704, 160);
             this.txtNoteOutflows.TabIndex = 2;
             // 
             // cmbTypeOutflows
@@ -1106,19 +1106,19 @@
             this.tableLayoutPanel8.SetColumnSpan(this.cmbTypeOutflows, 2);
             this.cmbTypeOutflows.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cmbTypeOutflows.FormattingEnabled = true;
-            this.cmbTypeOutflows.Location = new System.Drawing.Point(137, 3);
+            this.cmbTypeOutflows.Location = new System.Drawing.Point(133, 3);
             this.cmbTypeOutflows.Name = "cmbTypeOutflows";
-            this.cmbTypeOutflows.Size = new System.Drawing.Size(700, 32);
+            this.cmbTypeOutflows.Size = new System.Drawing.Size(704, 32);
             this.cmbTypeOutflows.TabIndex = 1;
             // 
             // label10
             // 
             this.label10.AutoSize = true;
             this.label10.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label10.Location = new System.Drawing.Point(5, 212);
+            this.label10.Location = new System.Drawing.Point(5, 211);
             this.label10.Margin = new System.Windows.Forms.Padding(5);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(124, 29);
+            this.label10.Size = new System.Drawing.Size(120, 30);
             this.label10.TabIndex = 5;
             this.label10.Text = "Importo";
             this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
