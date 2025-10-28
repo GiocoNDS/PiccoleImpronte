@@ -299,6 +299,7 @@ namespace PiccoleImpronte.Events.Birthday
         {
             try
             {
+                var fileBirthday = Path.Combine(_ut.dirBirthday, $"{Date.ToString("yyyy-MM").Replace('-', '_')}_birthday.txt");
                 var allFileLines = _ut.ReadFile(fileBirthday);
                 var lines = new List<string>();
                 if (allFileLines.Count > 1)
