@@ -1,6 +1,5 @@
-﻿namespace PiccoleImpronte.Properties {
-    
-    
+﻿namespace PiccoleImpronte.Properties 
+{
     // Questa classe consente di gestire eventi specifici sulla classe delle impostazioni:
     //  L'evento SettingChanging viene generato prima della modifica del valore di un'impostazione.
     //  L'evento PropertyChanged viene generato dopo la modifica del valore di un'impostazione.

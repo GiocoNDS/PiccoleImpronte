@@ -52,7 +52,7 @@ namespace PiccoleImpronte.Events.Birthday
             if (numAmount.Value > (decimal)0.0)
             {
                 _birthday.SetNewLineForFile(numAmount.Value, false);
-                if (_birthday.SaveNormalPayment() && _birthday.RefreshPaymewnt())
+                if (_birthday.NewNormalPayment() && _birthday.RefreshPaymewnt())
                 {
                     _ut.GetMessage(string.Format(Translate.msgInsertOk, Translate.Birthday), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     _birthday.IsPaid = true;
@@ -67,7 +67,7 @@ namespace PiccoleImpronte.Events.Birthday
             if (numAmount.Value > (decimal)0.0)
             {
                 _birthday.SetNewLineForFile(numAmount.Value, false);
-                if (_birthday.SaveDarkPayment() && _birthday.RefreshPaymewnt())
+                if (_birthday.NewDarkPayment() && _birthday.RefreshPaymewnt())
                 {
                     _ut.GetMessage(string.Format(Translate.msgInsertOk, Translate.Birthday), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     _birthday.IsPaid = true;

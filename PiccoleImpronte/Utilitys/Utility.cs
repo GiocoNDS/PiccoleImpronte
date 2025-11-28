@@ -10,8 +10,7 @@ namespace PiccoleImpronte
 {
     public class Utility
     {
-        private string _accounting = "Contabilità";
-        public static string[] StaticUser = new string[] { "Silvia", "Steven" };
+        public string[] StaticUser = new string[] { "Silvia", "Steven" };
 
         public string fileAccountingYear { get; private set; }
 
@@ -38,29 +37,33 @@ namespace PiccoleImpronte
             PresetAmmount();
             PresetBirthday();
         }
+        #endregion
 
+        #region Private
+        // Creazione delle cartelle e dei file per la gestione della contabilità
         private void PresetAmmount()
         {
-            dirAccounting = Path.Combine(appStartupPath, _accounting);
+            dirAccounting = Path.Combine(appStartupPath, Translate.accounting);
             if (!Directory.Exists(dirAccounting))
                 Directory.CreateDirectory(dirAccounting);
-            fileAccountingYear = Path.Combine(dirAccounting, $"{DateTime.Now.ToString("yyyy")}_{_accounting}.csv");
-            fileAccounting = Path.Combine(dirAccounting, $"{fileAccountingTitle}_{_accounting}.csv");
+            fileAccountingYear = Path.Combine(dirAccounting, $"{DateTime.Now.ToString("yyyy")}_{Translate.accounting}{Translate.csv}");
+            fileAccounting = Path.Combine(dirAccounting, $"{fileAccountingTitle}_{Translate.accounting}{Translate.csv}");
 
             dirAccountingDark = Path.Combine(appStartupPath, ".amd");
             if (!Directory.Exists(dirAccountingDark))
                 Directory.CreateDirectory(dirAccountingDark);
             DirectoryInfo folderAccountingDark = new DirectoryInfo(dirAccountingDark);
             folderAccountingDark.Attributes |= FileAttributes.Hidden;
-            fileAccountingDark = Path.Combine(dirAccountingDark, $"{fileAccountingTitle}_{_accounting}.csv");
+            fileAccountingDark = Path.Combine(dirAccountingDark, $"{fileAccountingTitle}_{Translate.accounting}{Translate.csv}");
 
-            dirAccountingOld = Path.Combine(appStartupPath, _accounting, ".old");
+            dirAccountingOld = Path.Combine(appStartupPath, Translate.accounting, ".old");
             if (!Directory.Exists(dirAccountingOld))
                 Directory.CreateDirectory(dirAccountingOld);
             DirectoryInfo folderAccountingOld = new DirectoryInfo(dirAccountingOld);
             folderAccountingOld.Attributes |= FileAttributes.Hidden;
         }
 
+        // Creazione delle cartelle e dei file per la gestione dei compleanni schedulati
         private void PresetBirthday()
         {
             dirBirthday = Path.Combine(appStartupPath, ".brd");
@@ -69,19 +72,42 @@ namespace PiccoleImpronte
             DirectoryInfo folder = new DirectoryInfo(dirBirthday);
             folder.Attributes |= FileAttributes.Hidden;
         }
-        #endregion
 
-        #region Private
         // Recupero del colore con codice esadecimale
-        private Color ParseColorString(string input)
+        private Color ParseColorString(string hex)
         {
-            string hex = "ff80ffff";
             int _a = Convert.ToInt32(hex.Substring(0, 2), 16);
             int _r = Convert.ToInt32(hex.Substring(2, 2), 16);
             int _g = Convert.ToInt32(hex.Substring(4, 2), 16);
             int _b = Convert.ToInt32(hex.Substring(6, 2), 16);
 
             return Color.FromArgb(_a, _r, _g, _b);
+        }
+
+        // Salva il colore per l'utente
+        private void SaveUserColorToForms(Color newColor, string user)
+        {
+            var formBackColorUsers = Properties.Settings.Default.FormBackColorUser.Split(';');
+            var newFormBackColorUsers = "";
+            var userIsNew = true;
+            foreach (var formBackColorUser in formBackColorUsers)
+            {
+                var items = formBackColorUser.Split('-');
+                if (items.Length > 0)
+                {
+                    if (user == items[0])
+                    {
+                        newFormBackColorUsers += $"{user}-{newColor.Name};";
+                        userIsNew = false;
+                    }
+                    else newFormBackColorUsers += $"{formBackColorUser};";
+                }
+            }
+            if (userIsNew)
+                newFormBackColorUsers += $"{user}-{newColor.Name};";
+            newFormBackColorUsers = newFormBackColorUsers.Substring(0, newFormBackColorUsers.Length - 1);
+            Properties.Settings.Default.FormBackColorUser = newFormBackColorUsers;
+            Properties.Settings.Default.Save();
         }
 
         #region Day Manager
@@ -195,31 +221,14 @@ namespace PiccoleImpronte
         /// <summary>
         /// Imposta il colore scelto dall'utente in uso
         /// </summary>
-        /// <param name="newColor"></param>
-        /// <param name="user"></param>
-        public void SaveUserColorToForms(Color newColor, string user)
+        /// <returns></returns>
+        public Color ChangeColorForUser()
         {
-            var formBackColorUsers = Properties.Settings.Default.FormBackColorUser.Split(';');
-            var newFormBackColorUsers = "";
-            var userIsNew = true;
-            foreach (var formBackColorUser in formBackColorUsers)
-            {
-                var items = formBackColorUser.Split('-');
-                if (items.Length > 0)
-                {
-                    if (user == items[0])
-                    {
-                        newFormBackColorUsers += $"{user}-{newColor.Name};";
-                        userIsNew = false;
-                    }
-                    else newFormBackColorUsers += $"{formBackColorUser};";
-                }
-            }
-            if (userIsNew)
-                newFormBackColorUsers += $"{user}-{newColor.Name};";
-            newFormBackColorUsers = newFormBackColorUsers.Substring(0, newFormBackColorUsers.Length - 1);
-            Properties.Settings.Default.FormBackColorUser = newFormBackColorUsers;
-            Properties.Settings.Default.Save();
+            var colDiaChengeBackColor = new ColorDialog();
+            colDiaChengeBackColor.ShowDialog();
+            var newColor = colDiaChengeBackColor.Color;
+            SaveUserColorToForms(newColor, user);
+            return newColor;
         }
         #endregion
 

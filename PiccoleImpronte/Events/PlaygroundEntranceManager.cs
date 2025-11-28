@@ -1,4 +1,6 @@
-﻿namespace PiccoleImpronte.Events
+﻿using System.Windows.Forms;
+
+namespace PiccoleImpronte.Events
 {
     public class PlaygroundEntranceManager : EventEntryBase
     {
@@ -12,6 +14,21 @@
         #endregion
 
         #region Private
+        // Verifica la validità dei dati
+        private bool ValidateAndSavePlayground(decimal amount, bool incrementedWeekly, bool incrementedHoliday, bool packageWeekly, bool packageHoliday)
+        {
+            if (amount != 0)
+            {
+                if (incrementedWeekly || incrementedHoliday || packageWeekly || packageHoliday)
+                {
+                    SetNewLineForFile(_roomStr, _description, amount, false);
+                    return true;
+                }
+                else _ut.GetMessage(Translate.msgCategoryNotSelected, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else _ut.GetMessage(Translate.msgAmountIs0, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return false;
+        }
         #endregion
 
         #region Public
@@ -21,48 +38,62 @@
         /// <param name="typeOfEntrancesToPlayground"></param>
         /// <param name="isPackage"></param>
         /// <returns></returns>
-        public decimal InsertEntrancesToPlayground(TypeOfEntrancesToPlayground typeOfEntrancesToPlayground, bool isPackage = false)
+        public decimal GetAmountToEntrancesToPlayground(bool isHoliday, bool isPackage = false)
         {
             decimal amount = 0;
-            switch (typeOfEntrancesToPlayground)
+            if (isHoliday)
             {
-                case TypeOfEntrancesToPlayground.IncrementedWeekly:
-                    {
-                        amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Settimanale;
-                        _roomStr = Translate.PlayGround;
-                    }
-                    break;
-                case TypeOfEntrancesToPlayground.IncrementedHoliday:
-                    {
-                        amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Festivo;
-                        _roomStr = Translate.PlayGround;
-                    }
-                    break;
-                case TypeOfEntrancesToPlayground.PackageWeekly:
-                    {
-                        amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Settimanale;
-                        _roomStr = $"{Translate.Packet} {Translate.PlayGround}";
-                    }
-                    break;
-                case TypeOfEntrancesToPlayground.PackageHoliday:
-                    {
-                        amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Festivo;
-                        _roomStr = $"{Translate.Packet} {Translate.PlayGround}";
-                    }
-                    break;
+                if (isPackage)
+                {
+                    amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Festivo * _package;
+                    _roomStr = $"{Translate.Packet} {Translate.PlayGround}";
+                }
+                else
+                {
+                    amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Festivo;
+                    _roomStr = Translate.PlayGround;
+                }
             }
-            if (isPackage)
-                amount *= _package;
+            else
+            {
+                if (isPackage)
+                {
+                    amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Settimanale * _package;
+                    _roomStr = $"{Translate.Packet} {Translate.PlayGround}";
+                }
+                else
+                {
+                    amount = Properties.Settings.Default.ParcoGiochi_IngressoSingolo_Settimanale;
+                    _roomStr = Translate.PlayGround;
+                }
+            }
             return amount;
         }
 
         /// <summary>
-        /// Inserimento del nuovo Ingresso al Parcogiochi
+        /// Nuovo pagamento per il Parco Giochi
         /// </summary>
         /// <param name="amount"></param>
-        public void SetNewLineForFile(decimal amount)
+        /// <param name="incrementedWeekly"></param>
+        /// <param name="incrementedHoliday"></param>
+        /// <param name="packageWeekly"></param>
+        /// <param name="packageHoliday"></param>
+        /// <param name="dark"></param>
+        /// <returns></returns>
+        public bool NewPaymentToPlayground(decimal amount, bool incrementedWeekly, bool incrementedHoliday, bool packageWeekly, bool packageHoliday, bool dark = false)
         {
-            SetNewLineForFile(_roomStr, _description, amount, false);
+            var payOk = false;
+            if (ValidateAndSavePlayground(amount, incrementedWeekly, incrementedHoliday, packageWeekly, packageHoliday))
+            {
+                if (payOk)
+                {
+                    if (_ut.GetMessage(string.Format(Translate.msgWhereAreSure, amount), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                        payOk = NewDarkPayment(); 
+                }
+                else
+                    payOk = NewNormalPayment();
+            }
+            return payOk;
         }
         #endregion
     }

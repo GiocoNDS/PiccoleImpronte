@@ -1,10 +1,8 @@
-﻿using PiccoleImpronte.Events;
+﻿using PiccoleImpronte.Camps;
+using PiccoleImpronte.Events;
 using PiccoleImpronte.Events.Birthday;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 
@@ -12,27 +10,28 @@ namespace PiccoleImpronte
 {
     public partial class FrmMain : Form
     {
-        private Utility _ut;
-
-        private Form _frmUtente, _frmSettings;
+        private Form _frmUtente, _frmSettings, _frmConfigurationWinter;
         private ucBirthdayCalendar _ucEvent;
+        private Utility _ut;
+        private NoteManager _notes;
         private BirthdayManager _birthday;
         private PlaygroundEntranceManager _entrancesToPlayground;
         private GenericEntranceOrExit _genericEntranceOrExit;
-        private List<string> _notes;
-        private bool _notesChange = false, _notesLoading;
+        private Camp _campWinter = new Camp(TypeOfCamps.Winter);
 
-        #region Load and Unload [Ok]
+        #region Constructor
         public FrmMain(Utility ut, Form frm)
         {
             InitializeComponent();
             _ut = ut;
             _frmUtente = frm;
+            _frmConfigurationWinter = new frmConfiguration(TypeOfCamps.Winter);
+            _notes = new NoteManager(_ut, txtGeneralNotes);
             _ucEvent = new ucBirthdayCalendar(_ut);
+            _birthday = new BirthdayManager(_ut);
             _entrancesToPlayground = new PlaygroundEntranceManager(_ut);
             _genericEntranceOrExit = new GenericEntranceOrExit(_ut);
             _genericEntranceOrExit.MoveAllAccountingOldFiles();
-            tmrNotesSave.Start();
         }
 
         private void FrmMain_Load(object sender, EventArgs e)
@@ -46,26 +45,7 @@ namespace PiccoleImpronte
             pnlToday.Controls.Add(_ucEvent);
             lblUser.Text = string.Format(Translate.lblText_lblUser, _ut.user);
             CleaningTabBirthday();
-            LoadTypeOfExtraInputOrOutput();
-            LoadNotes();
-        }
-
-        /// <summary>
-        /// Carica le tipologie di Entrate e Uscite nei menù a tendina
-        /// </summary>
-        private void LoadTypeOfExtraInputOrOutput()
-        {
-            var outflows = _ut.SplitAndOrdeBy(Properties.Settings.Default.Uscite);
-            var revenue = _ut.SplitAndOrdeBy(Properties.Settings.Default.Entrate);
-            _ut.ComboBoxItemsAdd(cmbTypeOutflows, outflows);
-            _ut.ComboBoxItemsAdd(cmbTypeRevenue, revenue);
-        }
-
-
-        private void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
-        {
-            tmrNotesSave.Stop();
-            _frmUtente.Close();
+            _genericEntranceOrExit.LoadTypeOfExtraInputOrOutput(cmbTypeOutflows, cmbTypeRevenue);
         }
         #endregion
 
@@ -86,30 +66,18 @@ namespace PiccoleImpronte
 
         private void btnCalculate_Click(object sender, EventArgs e)
         {
-            if (radGoldRoom.Checked || radSilverRoom.Checked || radTwoRooms.Checked || radExclusive.Checked)
+            var validateOk = _birthday.ValidateAndSave(radGoldRoom.Checked, radSilverRoom.Checked, radTwoRooms.Checked, radExclusive.Checked,
+                                                        txtFirstName.Text, txtLastName.Text, txtPhoneNumber.Text);
+            if (validateOk)
             {
-                if (!string.IsNullOrEmpty(txtFirstName.Text) && !string.IsNullOrEmpty(txtLastName.Text) && !string.IsNullOrEmpty(txtPhoneNumber.Text))
-                {
-                    _ut.GetHolidayDayAndIsMorning(deTDate.Value, chkHoliday.Checked, chkWeekly.Checked, chkMorning.Checked, out bool holidayDay, out bool isMorning);
-                    _birthday = new BirthdayManager(_ut)
-                    {
-                        Date = deTDate.Value,
-                        FirstName = txtFirstName.Text,
-                        LastName = txtLastName.Text,
-                        PhoneNumber = txtPhoneNumber.Text,
-                        ExtraTime = numExtraTime.Value,
-                        CleaningRoom = chkRoomCleaning.Checked,
-                    };
-                    _birthday.NewBirthday(holidayDay, isMorning, radGoldRoom.Checked, radSilverRoom.Checked, radTwoRooms.Checked, radExclusive.Checked);
-                    numBirthdayImport.Value = _birthday.GetCalculationDeposit();
-                }
-                else _ut.GetMessage(Translate.msgEmptyUserData, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                numBirthdayImport.Value = _birthday.NewBirthday(deTDate.Value, txtFirstName.Text, txtLastName.Text, txtPhoneNumber.Text, numExtraTime.Value, 
+                                                            chkRoomCleaning.Checked, chkHoliday.Checked, chkWeekly.Checked, chkMorning.Checked, 
+                                                            radGoldRoom.Checked, radSilverRoom.Checked, radTwoRooms.Checked, radExclusive.Checked);
             }
-            else _ut.GetMessage(Translate.msgCategoryNotSelected, MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
-        private void btnPayBirthday_Click(object sender, EventArgs e) { ValidateAndSaveBirthday(false); }
-        private void btnPayBirthdayDark_Click(object sender, EventArgs e) { ValidateAndSaveBirthday(true); }
+        private void btnPayBirthday_Click(object sender, EventArgs e)       { ValidateAndSaveBirthday(false); }
+        private void btnPayBirthdayDark_Click(object sender, EventArgs e)   { ValidateAndSaveBirthday(true);  }
         private bool ValidateAndSaveBirthday(bool isInDark)
         {
             var saveOk = false;
@@ -120,9 +88,9 @@ namespace PiccoleImpronte
                 {
                     saveOk = _birthday.SaveBirthday(numBirthdayImport.Value);
                     if (isInDark)
-                        saveOk &= _birthday.SaveDarkPayment();
+                        saveOk &= _birthday.NewDarkPayment();
                     else
-                        saveOk &= _birthday.SaveNormalPayment();
+                        saveOk &= _birthday.NewNormalPayment();
                 }
                 else _ut.GetMessage(Translate.msgAmountIs0, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -136,9 +104,8 @@ namespace PiccoleImpronte
             else _ut.GetMessage(Translate.FileIsOpened, MessageBoxButtons.OK, MessageBoxIcon.Error);
             return saveOk;
         }
-        /// <summary>
-        /// Pulizia dei campi
-        /// </summary>
+
+        // Pulizia dei campi
         private void CleaningTabBirthday()
         {
             txtFirstName.Text = txtLastName.Text = txtPhoneNumber.Text = "";
@@ -149,67 +116,33 @@ namespace PiccoleImpronte
         }
         #endregion
 
-        #region Entrances on Park [OK]
-        private void radIncrementedWeekly_CheckedChanged(object sender, EventArgs e) { GetAmount(TypeOfEntrancesToPlayground.IncrementedWeekly); }
-        private void radIncrementedHoliday_CheckedChanged(object sender, EventArgs e) { GetAmount(TypeOfEntrancesToPlayground.IncrementedHoliday); }
-        private void radPackageWeekly_CheckedChanged(object sender, EventArgs e) { GetAmount(TypeOfEntrancesToPlayground.PackageWeekly, true); }
-        private void radPackageHoliday_CheckedChanged(object sender, EventArgs e) { GetAmount(TypeOfEntrancesToPlayground.PackageHoliday, true); }
-        /// <summary>
-        /// Calcola l'importo per l'ingresso scelto
-        /// </summary>
-        /// <param name="typeOfEntrancesToPlayground"></param>
-        /// <param name="isPackage"></param>
-        private void GetAmount(TypeOfEntrancesToPlayground typeOfEntrancesToPlayground, bool isPackage = false)
-        {
-            numAmount.Value = _entrancesToPlayground.InsertEntrancesToPlayground(typeOfEntrancesToPlayground, isPackage);
-        }
+        #region Entrances to Playground
+        private void radIncrementedWeekly_CheckedChanged(object sender, EventArgs e) { numAmount.Value = _entrancesToPlayground.GetAmountToEntrancesToPlayground(false); }
+        private void radIncrementedHoliday_CheckedChanged(object sender, EventArgs e) { numAmount.Value = _entrancesToPlayground.GetAmountToEntrancesToPlayground(true); }
+        private void radPackageWeekly_CheckedChanged(object sender, EventArgs e) { numAmount.Value = _entrancesToPlayground.GetAmountToEntrancesToPlayground(false, true); }
+        private void radPackageHoliday_CheckedChanged(object sender, EventArgs e) { numAmount.Value = _entrancesToPlayground.GetAmountToEntrancesToPlayground(true, true); }
 
+        // Pagamento regolare del Parco giochi
         private void btnPayPark_Click(object sender, EventArgs e)
         {
-            if (ValidateAndSavePlaygroundFee())
+            if (_entrancesToPlayground.NewPaymentToPlayground(numAmount.Value, radIncrementedWeekly.Checked, radIncrementedHoliday.Checked,
+                                                            radPackageWeekly.Checked, radPackageHoliday.Checked))
             {
-                if (_entrancesToPlayground.SaveNormalPayment())
-                {
-                    CleaningPayground();
-                }
-                else _ut.GetMessage(Translate.empty, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                CleaningPayground();
             }
         }
+
+        // Pagamento a nero del Parco giochi
         private void btnPayParkDark_Click(object sender, EventArgs e)
         {
-            if (_ut.GetMessage(string.Format(Translate.msgWhereAreSure, numAmount.Value), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (_entrancesToPlayground.NewPaymentToPlayground(numAmount.Value, radIncrementedWeekly.Checked, radIncrementedHoliday.Checked,
+                                                        radPackageWeekly.Checked, radPackageHoliday.Checked, true))
             {
-                if (ValidateAndSavePlaygroundFee())
-                {
-                    if (_entrancesToPlayground.SaveDarkPayment())
-                    {
-                        CleaningPayground();
-                    }
-                    else _ut.GetMessage(Translate.empty, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                CleaningPayground();
             }
         }
-        /// <summary>
-        /// Verifica la validità dei dati
-        /// </summary>
-        /// <returns></returns>
-        private bool ValidateAndSavePlaygroundFee()
-        {
-            if (numAmount.Value != 0)
-            {
-                if (radIncrementedWeekly.Checked || radIncrementedHoliday.Checked || radPackageWeekly.Checked || radPackageHoliday.Checked)
-                {
-                    _entrancesToPlayground.SetNewLineForFile(numAmount.Value);
-                    return true;
-                }
-                else _ut.GetMessage(Translate.msgCategoryNotSelected, MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            else _ut.GetMessage(Translate.msgAmountIs0, MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return false;
-        }
-        /// <summary>
-        /// Pulizia dei campi
-        /// </summary>
+
+        // Pulizia dei campi
         private void CleaningPayground()
         {
             _ut.GetMessage(string.Format(Translate.msgInsertOk, Translate.PlayGround), MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -220,73 +153,45 @@ namespace PiccoleImpronte
         #endregion
 
         #region Camps [Working in Progress]
-        #endregion
-
-        #region Extra Input or Output [Ok]
-        private void btnInsertOutflows_Click(object sender, EventArgs e) { NewEntranceOrExit(cmbTypeOutflows.Text, txtNoteOutflows.Text, numImportOutflows.Value, Translate.Exit, true); }
-        private void btnInsertTypeRevenue_Click(object sender, EventArgs e) { NewEntranceOrExit(cmbTypeRevenue.Text, txtNoteRevenue.Text, numImportRevenue.Value, Translate.Entrance, false); }
-        /// <summary>
-        /// Inserimento del pagamento o entrata nella contabilità
-        /// </summary>
-        /// <param name="type"></param>
-        /// <param name="note"></param>
-        /// <param name="amount"></param>
-        /// <param name="isExit"></param>
-        private void NewEntranceOrExit(string type, string note, decimal amount, string msg, bool isExit)
+        private void btnConfiguration_Click(object sender, EventArgs e)
         {
-            if (amount > 0)
-            {
-                if (!string.IsNullOrEmpty(type))
-                {
-                    _genericEntranceOrExit.SetNewLineForFile(type, note, amount, isExit);
-                    _genericEntranceOrExit.SaveNormalPayment();
-                    MessageBox.Show(string.Format(Translate.msgInsertOk, msg), Translate.msgTitle_Information, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                }
-                else _ut.GetMessage(Translate.msgCategoryNotSelected, MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            else _ut.GetMessage(Translate.msgAmountIs0, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            _frmConfigurationWinter.ShowDialog();
+            _frmConfigurationWinter = new frmConfiguration(TypeOfCamps.Winter);
+        }
+
+        private void btnInserChild_Click(object sender, EventArgs e)
+        {
+            //frmInsertChild _frmInsertChild = new frmInsertChild(TypeOfCamps.Winter);
+            //_frmInsertChild.ShowDialog();
+        }
+
+        private void btnSupport_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnReload_Click(object sender, EventArgs e)
+        {
+            LoadConfigurationWinter();
+        }
+
+        private void LoadConfigurationWinter()
+        {
+            _campWinter.ReadFiles();
+            pnlWinter.Controls.Add(_campWinter.GenerateCampTable());
         }
         #endregion
 
-        #region Notes [Ok]
-        private void LoadNotes()
-        {
-            _notesLoading = true;
-            _notes = _ut.ReadFile(_ut.fileNotes);
-            foreach (var note in _notes)
-            {
-                txtGeneralNotes.Text += $"{note}{Environment.NewLine}";
-            }
-            _notesLoading = false;
-        }
-
-        private void txtGeneralNotes_TextChanged(object sender, EventArgs e)
-        {
-            if (!_notesLoading)
-            {
-                var notes = new List<string>(txtGeneralNotes.Lines);
-                if (!_notes.SequenceEqual(notes))
-                {
-                    _notes = notes;
-                    _notesChange = true;
-                }
-            }
-        }
-
-        private void tmrNotesSave_Tick(object sender, EventArgs e)
-        {
-            if (_notesChange)
-            {
-                File.Delete(_ut.fileNotes);
-                _notesChange = !_ut.WriteMoreLinesInFile(_ut.fileNotes, _notes, false);
-            }
-        }
+        #region Generic Entrance or Exit
+        private void btnInsertOutflows_Click(object sender, EventArgs e) { _genericEntranceOrExit.NewEntranceOrExit(cmbTypeOutflows.Text, txtNoteOutflows.Text, numImportOutflows.Value, Translate.Exit, true); }
+        private void btnInsertTypeRevenue_Click(object sender, EventArgs e) { _genericEntranceOrExit.NewEntranceOrExit(cmbTypeRevenue.Text, txtNoteRevenue.Text, numImportRevenue.Value, Translate.Entrance, false); }
         #endregion
 
         #region Utility
         private void btnAccounting_Click(object sender, EventArgs e) { _ut.ProcessStart(Translate.ProgramName, _ut.dirAccounting); }
         private void btnAccountingDark_Click(object sender, EventArgs e) { _ut.ProcessStart(Translate.ProgramName, _ut.fileAccountingDark); }
         private void btnOpenFolderFile_Click(object sender, EventArgs e) { _ut.ProcessStart(Translate.FolderName, _ut.dirAccounting); }
+        private void btnChangeColor_Click(object sender, EventArgs e) { this.BackColor = _ut.ChangeColorForUser(); }
 
         private void btnSettings_Click(object sender, EventArgs e)
         {
@@ -294,12 +199,10 @@ namespace PiccoleImpronte
             _frmSettings.ShowDialog();
         }
 
-        private void btnChangeColor_Click(object sender, EventArgs e)
+        private void FrmMain_FormClosing(object sender, FormClosingEventArgs e)
         {
-            colDiaChengeBackColor.ShowDialog();
-            var newColor = colDiaChengeBackColor.Color;
-            _ut.SaveUserColorToForms(newColor, _ut.user);
-            this.BackColor = newColor;
+            _notes.TimerStop();
+            _frmUtente.Close();
         }
         #endregion
     }

@@ -1,14 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace PiccoleImpronte.Camps
+﻿namespace PiccoleImpronte.Camps
 {
     public class EasterCamp : Camp
     {
         #region Constructor
+        public EasterCamp(TypeOfCamps type) : base(type)
+        {
+        }
         #endregion
 
         #region Private

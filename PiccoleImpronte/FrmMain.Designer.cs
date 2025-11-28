@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMain));
             this.tabConPrincipale = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
@@ -82,7 +81,11 @@
             this.tabPage8 = new System.Windows.Forms.TabPage();
             this.label16 = new System.Windows.Forms.Label();
             this.tabPage9 = new System.Windows.Forms.TabPage();
-            this.label8 = new System.Windows.Forms.Label();
+            this.tableLayoutPanel10 = new System.Windows.Forms.TableLayoutPanel();
+            this.btnInserChild = new System.Windows.Forms.Button();
+            this.btnSupport = new System.Windows.Forms.Button();
+            this.btnConfiguration = new System.Windows.Forms.Button();
+            this.btnReload = new System.Windows.Forms.Button();
             this.tabPage4 = new System.Windows.Forms.TabPage();
             this.tableLayoutPanel6 = new System.Windows.Forms.TableLayoutPanel();
             this.btnInsertTypeRevenue = new System.Windows.Forms.Button();
@@ -117,7 +120,7 @@
             this.pnlToday = new System.Windows.Forms.Panel();
             this.txtGeneralNotes = new System.Windows.Forms.TextBox();
             this.colDiaChengeBackColor = new System.Windows.Forms.ColorDialog();
-            this.tmrNotesSave = new System.Windows.Forms.Timer(this.components);
+            this.pnlWinter = new System.Windows.Forms.Panel();
             this.tabConPrincipale.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
@@ -139,6 +142,7 @@
             this.tabPage7.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage9.SuspendLayout();
+            this.tableLayoutPanel10.SuspendLayout();
             this.tabPage4.SuspendLayout();
             this.tableLayoutPanel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numImportRevenue)).BeginInit();
@@ -149,6 +153,7 @@
             this.tableLayoutPanel9.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.pnlWinter.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabConPrincipale
@@ -854,26 +859,76 @@
             // 
             // tabPage9
             // 
-            this.tabPage9.Controls.Add(this.label8);
+            this.tabPage9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.tabPage9.Controls.Add(this.pnlWinter);
             this.tabPage9.Location = new System.Drawing.Point(4, 33);
             this.tabPage9.Name = "tabPage9";
             this.tabPage9.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage9.Size = new System.Drawing.Size(824, 246);
             this.tabPage9.TabIndex = 2;
             this.tabPage9.Text = "Invernali";
-            this.tabPage9.UseVisualStyleBackColor = true;
             // 
-            // label8
+            // tableLayoutPanel10
             // 
-            this.label8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.label8.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(3, 3);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(818, 240);
-            this.label8.TabIndex = 3;
-            this.label8.Text = "In lavorazione. . .";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.tableLayoutPanel10.ColumnCount = 5;
+            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
+            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 50F));
+            this.tableLayoutPanel10.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 50F));
+            this.tableLayoutPanel10.Controls.Add(this.btnInserChild, 1, 0);
+            this.tableLayoutPanel10.Controls.Add(this.btnSupport, 0, 0);
+            this.tableLayoutPanel10.Controls.Add(this.btnConfiguration, 4, 0);
+            this.tableLayoutPanel10.Controls.Add(this.btnReload, 3, 0);
+            this.tableLayoutPanel10.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tableLayoutPanel10.Location = new System.Drawing.Point(0, 0);
+            this.tableLayoutPanel10.Name = "tableLayoutPanel10";
+            this.tableLayoutPanel10.RowCount = 2;
+            this.tableLayoutPanel10.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
+            this.tableLayoutPanel10.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel10.Size = new System.Drawing.Size(818, 240);
+            this.tableLayoutPanel10.TabIndex = 0;
+            // 
+            // btnInserChild
+            // 
+            this.btnInserChild.Location = new System.Drawing.Point(601, 3);
+            this.btnInserChild.Name = "btnInserChild";
+            this.btnInserChild.Size = new System.Drawing.Size(94, 49);
+            this.btnInserChild.TabIndex = 1;
+            this.btnInserChild.Text = "Nuovo\r\nBimbo";
+            this.btnInserChild.UseVisualStyleBackColor = true;
+            this.btnInserChild.Click += new System.EventHandler(this.btnInserChild_Click);
+            // 
+            // btnSupport
+            // 
+            this.btnSupport.Location = new System.Drawing.Point(3, 3);
+            this.btnSupport.Name = "btnSupport";
+            this.btnSupport.Size = new System.Drawing.Size(97, 49);
+            this.btnSupport.TabIndex = 0;
+            this.btnSupport.Text = "><";
+            this.btnSupport.UseVisualStyleBackColor = true;
+            this.btnSupport.Click += new System.EventHandler(this.btnSupport_Click);
+            // 
+            // btnConfiguration
+            // 
+            this.btnConfiguration.Location = new System.Drawing.Point(771, 3);
+            this.btnConfiguration.Name = "btnConfiguration";
+            this.btnConfiguration.Size = new System.Drawing.Size(44, 49);
+            this.btnConfiguration.TabIndex = 3;
+            this.btnConfiguration.Text = "Set";
+            this.btnConfiguration.UseVisualStyleBackColor = true;
+            this.btnConfiguration.Click += new System.EventHandler(this.btnConfiguration_Click);
+            // 
+            // btnReload
+            // 
+            this.btnReload.Location = new System.Drawing.Point(721, 3);
+            this.btnReload.Name = "btnReload";
+            this.btnReload.Size = new System.Drawing.Size(44, 49);
+            this.btnReload.TabIndex = 2;
+            this.btnReload.Text = "Ric";
+            this.btnReload.UseVisualStyleBackColor = true;
+            this.btnReload.Click += new System.EventHandler(this.btnReload_Click);
             // 
             // tabPage4
             // 
@@ -1328,12 +1383,15 @@
             this.txtGeneralNotes.ScrollBars = System.Windows.Forms.ScrollBars.Both;
             this.txtGeneralNotes.Size = new System.Drawing.Size(414, 175);
             this.txtGeneralNotes.TabIndex = 12;
-            this.txtGeneralNotes.TextChanged += new System.EventHandler(this.txtGeneralNotes_TextChanged);
             // 
-            // tmrNotesSave
+            // pnlWinter
             // 
-            this.tmrNotesSave.Interval = 1000;
-            this.tmrNotesSave.Tick += new System.EventHandler(this.tmrNotesSave_Tick);
+            this.pnlWinter.Controls.Add(this.tableLayoutPanel10);
+            this.pnlWinter.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlWinter.Location = new System.Drawing.Point(3, 3);
+            this.pnlWinter.Name = "pnlWinter";
+            this.pnlWinter.Size = new System.Drawing.Size(818, 240);
+            this.pnlWinter.TabIndex = 1;
             // 
             // FrmMain
             // 
@@ -1381,6 +1439,7 @@
             this.tabPage7.ResumeLayout(false);
             this.tabPage8.ResumeLayout(false);
             this.tabPage9.ResumeLayout(false);
+            this.tableLayoutPanel10.ResumeLayout(false);
             this.tabPage4.ResumeLayout(false);
             this.tableLayoutPanel6.ResumeLayout(false);
             this.tableLayoutPanel6.PerformLayout();
@@ -1394,6 +1453,7 @@
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.pnlWinter.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -1462,8 +1522,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TabPage tabPage8;
         private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.TabPage tabPage9;
-        private System.Windows.Forms.Label label8;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel6;
         private System.Windows.Forms.Button btnInsertTypeRevenue;
         private System.Windows.Forms.Label label12;
@@ -1486,7 +1544,13 @@
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.TextBox txtGeneralNotes;
         private System.Windows.Forms.ColorDialog colDiaChengeBackColor;
-        private System.Windows.Forms.Timer tmrNotesSave;
+        private System.Windows.Forms.TabPage tabPage9;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel10;
+        private System.Windows.Forms.Button btnReload;
+        private System.Windows.Forms.Button btnInserChild;
+        private System.Windows.Forms.Button btnSupport;
+        private System.Windows.Forms.Button btnConfiguration;
+        private System.Windows.Forms.Panel pnlWinter;
     }
 }
 

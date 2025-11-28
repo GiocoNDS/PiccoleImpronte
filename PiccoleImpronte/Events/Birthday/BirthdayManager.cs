@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Windows.Forms;
 
 namespace PiccoleImpronte.Events.Birthday
 {
@@ -23,67 +25,23 @@ namespace PiccoleImpronte.Events.Birthday
         public TypeOfPrenotation TypeOfPrenotation { get; set; }
         public TimeSpan HourToStart { get; set; }
         public DateTime Date { get; set; }
+        public Color Color { get; set; }
 
         #region Constructor
         /// <summary>
         /// Creazione per il pagamento
         /// </summary>
-        /// <param name="at"></param>
         /// <param name="ut"></param>
-        /// <param name="tp"></param>
         public BirthdayManager(Utility ut) : base(ut)
         {
             NumOfChildren = NumMaxChildren = 0;
             Deposit = 0;
             IsPaid = false;
         }
-
-        /// <summary>
-        /// Creazione per la caparra
-        /// </summary>
-        /// <param name="holidayDay"></param>
-        /// <param name="isMorning"></param>
-        /// <param name="goldRoom"></param>
-        /// <param name="silverRoom"></param>
-        /// <param name="twoRooms"></param>
-        /// <param name="exclusive"></param>
-        public BirthdayManager(Utility ut, DateTime at) : base(ut)
-        {
-            fileBirthday = Path.Combine(ut.dirBirthday, $"{at.ToString("yyyy-MM").Replace('-', '_')}_birthday.txt");
-           
-            Deposit = 0;
-            IsPaid = false;
-        }
         #endregion
 
-        #region Private
-        private TimeSpan GetHourToStart(bool holidayDay, bool isMorning)
-        {
-            TimeSpan hourToStart;
-            if (!holidayDay)
-                hourToStart = TimeSpan.Parse(Properties.Settings.Default.Compleanno_OrarioPomeriggio_Settimanale);
-            else
-            {
-                if (isMorning)
-                    hourToStart = TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo);
-                else
-                    hourToStart = TimeSpan.Parse(Properties.Settings.Default.Compleanno_OrarioPomeriggio_Festivo);
-            }
-            return hourToStart;
-        }
-       
-        private TypeOfPrenotation GetTypeOfPrenotation(bool goldRoom, bool silverRoom, bool twoRooms, bool exclusive)
-        {
-            if (goldRoom)
-                return TypeOfPrenotation.GoldRoom;
-            if (silverRoom)
-                return TypeOfPrenotation.SilverRoom;
-            if (twoRooms)
-                return TypeOfPrenotation.TwoRoom;
-            return TypeOfPrenotation.Exclusive;
-        }
-
-        //Restituisce il testo da andare a mettere nei file
+        #region Private 
+        // Ritorna il testo da andare a mettere nei file
         private string GetTextForTypeOfPrenotation(TypeOfPrenotation typeOfPrenotation)
         {
             switch (typeOfPrenotation)
@@ -96,6 +54,7 @@ namespace PiccoleImpronte.Events.Birthday
             return "";
         }
 
+        // Scrive nel file dei compleanni
         private bool WriteLinesInFile(string file, List<string> lines, bool useTitle = true)
         {
             var fileExists = File.Exists(file);
@@ -113,6 +72,7 @@ namespace PiccoleImpronte.Events.Birthday
             return true;
         }
 
+        // Converte una stringa in TypeOfPrenotation e setta la capienza massima
         private TypeOfPrenotation ConvertTypeOfPrenotation(string tp)
         {
             if (tp != "")
@@ -129,33 +89,9 @@ namespace PiccoleImpronte.Events.Birthday
             }
             return TypeOfPrenotation.None;
         }
-        #endregion
 
-        #region Public
-        public void NewBirthday(bool holidayDay, bool isMorning, bool goldRoom, bool silverRoom, bool twoRooms, bool exclusive)
-        {
-            _holidayDay = holidayDay;
-            HourToStart = GetHourToStart(holidayDay, isMorning);
-            TypeOfPrenotation = GetTypeOfPrenotation(goldRoom, silverRoom, twoRooms, exclusive);
-        }
-
-        /// <summary>
-        /// Inserimento del nuova Caparra per il Compleanno
-        /// </summary>
-        /// <param name="amount"></param>
-        public void SetNewLineForFile(decimal amount, bool deposit = true)
-        {
-            if (deposit)
-                SetNewLineForFile($"{_roomStr} {Translate.Deposit}", _description, amount, false);
-            else
-                SetNewLineForFile($"{GetTextForTypeOfPrenotation(TypeOfPrenotation)} {Translate.Payment}", _description, amount, false);
-        }
-
-        /// <summary>
-        /// Identificazione della Caparra idonea alla tipologia
-        /// </summary>
-        /// <returns></returns>
-        public decimal GetCalculationDeposit()
+        // Identificazione della Caparra idonea alla tipologia
+        private decimal GetDepositToBirthday()
         {
             decimal amount = 0;
             switch (TypeOfPrenotation)
@@ -191,7 +127,7 @@ namespace PiccoleImpronte.Events.Birthday
                     {
                         if (_holidayDay)
                             amount = Properties.Settings.Default.Caparra_Esclusiva;
-                        else _ut.GetMessage(Translate.msgNotHolidayDayToExclusive, System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
+                        else _ut.GetMessage(Translate.msgNotHolidayDayToExclusive, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                     break;
             }
@@ -207,6 +143,100 @@ namespace PiccoleImpronte.Events.Birthday
                     _description = Translate.ExtraCleaning;
             }
             return amount;
+        }
+        #endregion
+
+        #region Public
+        /// <summary>
+        /// Verifica la validità dei dati
+        /// </summary>
+        /// <param name="goldRoom"></param>
+        /// <param name="silverRoom"></param>
+        /// <param name="twoRooms"></param>
+        /// <param name="exclusive"></param>
+        /// <param name="txtFirstName"></param>
+        /// <param name="txtLastName"></param>
+        /// <param name="txtPhoneNumber"></param>
+        /// <returns></returns>
+        public bool ValidateAndSave(bool goldRoom, bool silverRoom, bool twoRooms, bool exclusive,
+                                    string txtFirstName, string txtLastName, string txtPhoneNumber)
+        {
+            if (goldRoom || silverRoom || twoRooms || exclusive)
+            {
+                if (!string.IsNullOrEmpty(txtFirstName) && !string.IsNullOrEmpty(txtLastName) && !string.IsNullOrEmpty(txtPhoneNumber))
+                {
+                    return true;
+                }
+                else _ut.GetMessage(Translate.msgEmptyUserData, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else _ut.GetMessage(Translate.msgCategoryNotSelected, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return false;
+        }
+
+        /// <summary>
+        /// Calcola la caparra in base al compleanno
+        /// </summary>
+        /// <param name="date"></param>
+        /// <param name="txtFirstName"></param>
+        /// <param name="txtLastName"></param>
+        /// <param name="txtPhoneNumber"></param>
+        /// <param name="numExtraTime"></param>
+        /// <param name="chkRoomCleaning"></param>
+        /// <param name="chkHoliday"></param>
+        /// <param name="chkWeekly"></param>
+        /// <param name="chkMorning"></param>
+        /// <param name="goldRoom"></param>
+        /// <param name="silverRoom"></param>
+        /// <param name="twoRooms"></param>
+        /// <param name="exclusive"></param>
+        /// <returns></returns>
+        public decimal NewBirthday(DateTime date, string txtFirstName, string txtLastName, string txtPhoneNumber, decimal numExtraTime, bool chkRoomCleaning,
+                                bool chkHoliday, bool chkWeekly, bool chkMorning,
+                                bool goldRoom, bool silverRoom, bool twoRooms, bool exclusive)
+        {
+            _ut.GetHolidayDayAndIsMorning(date, chkHoliday, chkWeekly, chkMorning, out bool holidayDay, out bool isMorning);
+            Date = date;
+            FirstName = txtFirstName;
+            LastName = txtLastName;
+            PhoneNumber = txtPhoneNumber;
+            ExtraTime = numExtraTime;
+            CleaningRoom = chkRoomCleaning;
+            _holidayDay = holidayDay;
+            #region Orario del compleanno
+            if (!holidayDay)
+                HourToStart = TimeSpan.Parse(Properties.Settings.Default.Compleanno_OrarioPomeriggio_Settimanale);
+            else
+            {
+                if (isMorning)
+                    HourToStart = TimeSpan.Parse(Properties.Settings.Default.Compleanno_OarioMattina_Festivo);
+                else
+                    HourToStart = TimeSpan.Parse(Properties.Settings.Default.Compleanno_OrarioPomeriggio_Festivo);
+            }
+            #endregion
+            #region Tipologia di compleanno
+            TypeOfPrenotation = TypeOfPrenotation.None;
+            if (goldRoom && !silverRoom && !twoRooms && !exclusive)
+                TypeOfPrenotation = TypeOfPrenotation.GoldRoom;
+            if (!goldRoom && silverRoom && !twoRooms && !exclusive)
+                TypeOfPrenotation = TypeOfPrenotation.SilverRoom;
+            if (!goldRoom && !silverRoom && twoRooms && !exclusive)
+                TypeOfPrenotation = TypeOfPrenotation.TwoRoom;
+            if (!goldRoom && !silverRoom && !twoRooms && exclusive)
+                TypeOfPrenotation = TypeOfPrenotation.Exclusive;
+            #endregion
+            return GetDepositToBirthday();
+        }
+
+        /// <summary>
+        /// Inserimento del nuova Caparra per il Compleanno
+        /// </summary>
+        /// <param name="amount"></param>
+        public void SetNewLineForFile(decimal amount, bool deposit = true)
+        {
+            if (deposit)
+                SetNewLineForFile($"{_roomStr} {Translate.Deposit}", _description, amount, false);
+            else
+                SetNewLineForFile($"{GetTextForTypeOfPrenotation(TypeOfPrenotation)} {Translate.Payment}", _description, amount, false);
         }
 
         /// <summary>
@@ -299,8 +329,9 @@ namespace PiccoleImpronte.Events.Birthday
         {
             try
             {
-                var fileBirthday = Path.Combine(_ut.dirBirthday, $"{Date.ToString("yyyy-MM").Replace('-', '_')}_birthday.txt");
+                fileBirthday = Path.Combine(_ut.dirBirthday, $"{Date.ToString("yyyy-MM").Replace('-','_')}_birthday.txt");
                 var allFileLines = _ut.ReadFile(fileBirthday);
+                File.Delete(fileBirthday);
                 var lines = new List<string>();
                 if (allFileLines.Count > 1)
                     lines.AddRange(allFileLines.Skip(1));
@@ -308,7 +339,7 @@ namespace PiccoleImpronte.Events.Birthday
                 var linesOrderByDate = lines
                     .OrderBy(line => DateTime.ParseExact(line.Split(';')[0], "yyyy-MM-dd", null))
                     .ToList();
-                return WriteLinesInFile(fileBirthday, lines);
+                return WriteLinesInFile(fileBirthday, linesOrderByDate);
             }
             catch
             {

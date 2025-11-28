@@ -5,9 +5,8 @@ namespace PiccoleImpronte.Events
 {
     public class EventEntryBase
     {
-        public Utility _ut {get; private set;}
-            
-        private string _accounting = "Contabilità";
+        public Utility _ut { get; private set; }
+
         protected string _newItems, _user, _roomStr = "", _description = "";
 
         public string newLineForFile { get; set; }
@@ -38,15 +37,12 @@ namespace PiccoleImpronte.Events
         #endregion
 
         #region Public
-
-
-
         #region Save Payment
         /// <summary>
         /// Inserimento di un nuovo pagamento 
         /// </summary>
         /// <returns></returns>
-        public bool SaveNormalPayment()
+        public bool NewNormalPayment()
         {
             return _ut.WriteOneLineInFile(_ut.fileAccounting, newLineForFile);
         }
@@ -55,7 +51,7 @@ namespace PiccoleImpronte.Events
         /// Inserimento di un nuovo pagamento fatto a nero
         /// </summary>
         /// <returns></returns>
-        public bool SaveDarkPayment()
+        public bool NewDarkPayment()
         {
             return _ut.WriteOneLineInFile(_ut.fileAccountingDark, newLineForFile);
         }
@@ -121,10 +117,10 @@ namespace PiccoleImpronte.Events
         /// <returns></returns>
         public bool MoveAllAccountingOldFiles()
         {
-            var fileAccountingPrev = Path.Combine(_ut.dirAccounting, $"{GetPreviousFile(out int month)}_{_accounting}.csv");
+            var fileAccountingPrev = Path.Combine(_ut.dirAccounting, $"{GetPreviousFile(out int month)}_{Translate.accounting}.{Translate.csv}");
             try
             {
-                string[] files = Directory.GetFiles(_ut.dirAccounting, "*.csv");
+                string[] files = Directory.GetFiles(_ut.dirAccounting, $"*.{Translate.csv}");
 
                 foreach (string file in files)
                 {

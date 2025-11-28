@@ -16,4 +16,11 @@
         PackageWeekly,
         PackageHoliday,
     }
+
+    public enum TypeOfCamps
+    {
+        Easter,
+        Summer,
+        Winter,
+    }
 }
